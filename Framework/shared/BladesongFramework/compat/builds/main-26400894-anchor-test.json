@@ -33,5 +33,10 @@
       "path": "native/26400894/pcl_local_cache_151733.dll",
       "validation": "Exact executable hash, save and restore call targets and reflected layout; live round-trip pending."
     }
+  },
+  "mod_data": {
+    "PreconstructionLibraryProbe": {
+      "direct_anchor": true
+    }
   }
 }

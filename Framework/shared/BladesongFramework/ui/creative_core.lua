@@ -609,6 +609,37 @@ function bmf_creative_share(state,action)
     pcl15179_schedule(100,poll)
 end
 
+local function clear_folder_page(state)
+    if not state.folder_page then return end
+    if is_valid(state.folder_page_host) then
+        state.folder_page_host:SetVisibility(1)
+        state.folder_page_host:ClearChildren()
+    end
+    pcl151762_forget_buttons(state.extension_buttons);state.extension_buttons=nil
+    state.folder_page=nil
+    if is_valid(state.frame_content) then state.frame_content:SetVisibility(state.folder_page_visibility) end
+    if is_valid(state.forge_label) then state.forge_label:SetText(pcl15171_to_text('Forge Blade')) end
+    state.folder_page_visibility=nil
+end
+
+local function show_forge_folder_page(state,title,description,forge_caption)
+    clear_folder_page(state)
+    pcl151762_close(state)
+    local content=state.frame_content
+    assert(is_valid(content) and is_valid(state.folder_page_host),'Native library frame unavailable')
+    local page=pcl151723_new(state.home,'VerticalBox')
+    local header=pcl151723_label(state.home,title,34,false)
+    local detail=pcl151723_label(state.home,description,24,false)
+    pcl151723_vadd(page,header,18,8)
+    pcl151723_vadd(page,detail,0,0)
+    state.folder_page_host:SetContent(page)
+    state.folder_page=page
+    state.folder_page_visibility=content:GetVisibility()
+    content:SetVisibility(1)
+    state.folder_page_host:SetVisibility(4)
+    if is_valid(state.forge_label) then state.forge_label:SetText(pcl15171_to_text(forge_caption)) end
+end
+
 function pcl151762_dispatch(action)
     if not action.kind or action.kind:sub(1,5)~='home_'then return false end
     local state=action.home_state or PCL151762_HOME
@@ -616,6 +647,10 @@ function pcl151762_dispatch(action)
     local ok,err=pcall(function()
         pcl151762_context(state)
         local kind=action.kind
+        if kind=='home_extension' then
+            assert(state.folder_page==action.page,'Library page changed')
+            action.run();return
+        end
         if kind=='home_conjure'then pcl151762_start_import(state,pcl15171_from_text(state.input:GetText()),true);return end
         if kind=='home_share'then bmf_creative_share(state,action);return end
         if (PCL151762_IMPORT and PCL151762_IMPORT.mode=='creative') or state.share_request then return end
@@ -626,7 +661,11 @@ function pcl151762_dispatch(action)
             end
             return
         end
-        if kind=='home_folder_tab'then PCL_FOLDER_TABS.select(action.tab_id,state);pcl151762_controls(state);return end
+        if kind=='home_folder_tab'then
+            if state.busy or state.confirm or PCL151762_IMPORT then return end
+            clear_folder_page(state)
+            PCL_FOLDER_TABS.select(action.tab_id,state);pcl151762_controls(state);return
+        end
         if kind=='home_exit'then pcl151762_exit_to_main(state);return end
         if kind=='home_close'then pcl151762_close(state);return end
         if kind=='home_libraries'then pcl151762_open(state,state.last_library_view or 'all');return end
@@ -1014,7 +1053,7 @@ function pcl151762_controls(state)
     if is_valid(state.all)then pcl151762_action_opacity(state,state.all,state.view=='all'and 1 or .40)end
     pcl151762_action_opacity(state,state.parts,state.view=='parts'and 1 or .40);pcl151762_action_opacity(state,state.blades,state.view=='blades'and 1 or .40)
     pcl151762_magic_footer_visibility(state)
-    state.nav_delete:SetIsEnabled(not state.busy and not PCL151762_IMPORT and not state.share_request and not state.story_open)
+    state.nav_delete:SetIsEnabled(not state.busy and not PCL151762_IMPORT and not state.share_request and not state.story_open and not state.folder_page)
     for _,stroke in ipairs(state.trash_strokes or {})do stroke:SetVisibility(deleting and 1 or 3)end
     for _,stroke in ipairs(state.cancel_strokes or {})do stroke:SetVisibility(deleting and 3 or 1)end
     state.nav_delete:SetToolTipText(pcl15171_to_text(''))
@@ -1194,6 +1233,7 @@ end
 function pcl151762_cleanup_home()
     local state=PCL151762_HOME;if not state then return end
     PCL151762_HOME=nil
+    clear_folder_page(state)
     if state.restore_content_visibility~=nil and is_valid(state.frame_content)then
         pcall(function()state.frame_content:SetVisibility(state.restore_content_visibility)end)
     end
@@ -1394,6 +1434,9 @@ function pcl151762_mount_folder_tabs(state)
     local stack=pcl151723_new(state.home,'VerticalBox');frame:SetContent(stack)
     pcl151723_vadd(stack,state.tools,12,8)
     local content_slot=stack:AddChildToVerticalBox(state.frame_content);content_slot:SetSize({Value=1,SizeRule=1});content_slot:SetHorizontalAlignment(0)
+    state.folder_page_host=pcl151723_new(state.home,'SizeBox');state.folder_page_host:SetVisibility(1)
+    local page_slot=stack:AddChildToVerticalBox(state.folder_page_host);page_slot:SetSize({Value=1,SizeRule=1})
+    page_slot:SetHorizontalAlignment(0);page_slot:SetPadding({Left=24,Top=0,Right=24,Bottom=0})
     state.restore_panel=pcl151723_new(state.home,'ScrollBox');state.restore_panel:SetVisibility(1)
     state.restore_rows=pcl151723_new(state.home,'VerticalBox');state.restore_panel:AddChild(state.restore_rows)
     local restore_slot=stack:AddChildToVerticalBox(state.restore_panel);restore_slot:SetSize({Value=1,SizeRule=1});restore_slot:SetHorizontalAlignment(0)
@@ -1574,6 +1617,8 @@ function pcl151762_footer_move(state,widget,parent,width,height)
         if widget:GetAddress()==state.home.DownloadButton:GetAddress()or widget:GetAddress()==state.home.MagicWordTextBox:GetAddress()then
             state.magic_footer_boxes=state.magic_footer_boxes or {};state.magic_footer_boxes[#state.magic_footer_boxes+1]=box
             if widget:GetAddress()==state.home.MagicWordTextBox:GetAddress()then pcl151762_move_magic_tip(state,box)end
+        elseif widget:GetAddress()==state.home.FilterText:GetAddress()or widget:GetAddress()==state.home.ClearButton:GetAddress()then
+            state.search_footer_boxes=state.search_footer_boxes or {};state.search_footer_boxes[#state.search_footer_boxes+1]=box
         end
         pcl151723_hadd(parent,box,false,12)
     else pcl151723_hadd(parent,widget,false,12)end
@@ -1593,11 +1638,12 @@ function pcl151762_move_magic_tip(state,fieldbox)
     fieldbox:SetContent(overlay)
 end
 function pcl151762_magic_footer_visibility(state)
-    for _,box in ipairs(state.magic_footer_boxes or {})do box:SetVisibility((state.story_open or state.restore_open) and 1 or 0)end
+    for _,box in ipairs(state.magic_footer_boxes or {})do box:SetVisibility((state.story_open or state.restore_open or state.folder_page) and 1 or 0)end
+    for _,box in ipairs(state.search_footer_boxes or {})do box:SetVisibility(state.folder_page and 1 or 0)end
     if is_valid(state.auto_load_button)then
-        pcl151762_action_visibility(state,state.auto_load_button,(state.open or state.story_open) and 1 or 0)
+        pcl151762_action_visibility(state,state.auto_load_button,(state.open or state.story_open or state.folder_page) and 1 or 0)
     end
-    if (state.story_open or state.restore_open) and is_valid(state.home.MagicWordTooltipAnchor)then state.home.MagicWordTooltipAnchor:Close()end
+    if (state.story_open or state.restore_open or state.folder_page) and is_valid(state.home.MagicWordTooltipAnchor)then state.home.MagicWordTooltipAnchor:Close()end
 end
 
 function pcl151762_mount_home_footer(state,outer,inside,section)
@@ -1952,7 +1998,201 @@ if not PCL_FOLDER_TABS_ADAPTERS_LOADED then
     local ok,modules=pcall(function()return assert(loadfile(BMF_CREATIVE_ROOT..'../../BladesongModFramework/Scripts/creative_tabs_config.lua'))()end)
     if ok and type(modules)=='table'then
         for _,name in ipairs(modules)do
-            local success,message=pcall(function()assert(type(name)=='string'and name:match('^[%w_%-]+$'),'Invalid adapter module name');assert(loadfile(BMF_CREATIVE_ROOT..'../../BladesongModFramework/Scripts/'..name..'.lua'))()(PCL_FOLDER_TABS)end)
+            local success,message=pcall(function()assert(type(name)=='string'and name:match('^[%w_%-]+$'),'Invalid adapter module name');assert(loadfile(BMF_CREATIVE_ROOT..'../../BladesongModFramework/Scripts/'..name..'.lua'))()(PCL_FOLDER_TABS,{
+                show_forge_page=show_forge_folder_page,
+                context=pcl151762_context,snapshot=pcl151762_snapshot,text=pcl151762_text,to_text=pcl15171_to_text,
+                status=pcl151762_status,
+                new=function(state,class)
+                    local item=pcl151723_new(state.home,class)
+                    if class=='EditableTextBox' then
+                        local style=item.WidgetStyle
+                        style.TextStyle.Font.FontObject=state.home.PieceItemsCollectionHeadline.Font.FontObject
+                        style.TextStyle.Font.Size=24
+                        item:SetForegroundColor({R=.56,G=.51,B=.35,A=1})
+                        for _,field in ipairs({'BackgroundImageNormal','BackgroundImageHovered','BackgroundImageFocused','BackgroundImageReadOnly'})do style[field].DrawAs=0 end
+                    end
+                    return item
+                end,
+                label=function(state,parent,caption)
+                    local item=pcl151723_label(state.home,caption,24,false);item:SetAutoWrapText(true)
+                    pcl151723_vadd(parent,item,4,4);return item
+                end,
+                schedule=pcl15179_schedule,
+                grid=function(state,scroll,options)
+                    options=options or {}
+                    local cell_width=options.cell_width or 344
+                    local max_columns=options.max_columns or 8
+                    local columns=math.min(options.initial_columns or 4,max_columns)
+                    local page=state.folder_page
+                    local panel=pcl151723_new(state.home,'UniformGridPanel')
+                    panel:SetSlotPadding({Left=12,Top=12,Right=12,Bottom=12})
+                    local width_box=pcl151723_new(state.home,'SizeBox');width_box:SetWidthOverride(columns*cell_width);width_box:SetContent(panel)
+                    scroll:AddChild(width_box);width_box.Slot:SetHorizontalAlignment(1)
+                    local items={}
+                    local function position(widget,index)
+                        widget.Slot:SetRow(math.floor((index-1)/columns));widget.Slot:SetColumn((index-1)%columns)
+                        widget.Slot:SetHorizontalAlignment(1);widget.Slot:SetVerticalAlignment(1)
+                    end
+                    local function resize()
+                        if state.folder_page~=page then return end
+                        local slate=StaticFindObject('/Script/UMG.Default__SlateBlueprintLibrary')
+                        if is_valid(slate)and is_valid(scroll)then
+                            local measured=options.width_parent or scroll
+                            local size=slate:GetLocalSize(measured:GetCachedGeometry())
+                            local width=size.X
+                            -- UE4SS can return zero when opaque FGeometry is
+                            -- round-tripped. Use the viewport/DPI allocation then.
+                            if width<=0 then
+                                local layout=StaticFindObject('/Script/UMG.Default__WidgetLayoutLibrary')
+                                if is_valid(layout)then
+                                    local viewport=layout:GetViewportSize(state.home);local scale=layout:GetViewportScale(state.home)
+                                    if scale and scale>0 then width=viewport.X/scale*(options.width_parent and .94 or .30)end
+                                end
+                            end
+                            if options.width_parent then width=math.max(0,(width-(options.reserved_width or 0))/2)end
+                            if width>0 then
+                                if options.size_frame then options.size_frame:SetWidthOverride(width)end
+                                local next_columns=math.max(1,math.min(max_columns,math.floor(width/cell_width)))
+                                if next_columns~=columns then
+                                    columns=next_columns; width_box:SetWidthOverride(columns*cell_width)
+                                    for index,widget in ipairs(items)do position(widget,index)end
+                                end
+                            end
+                        end
+                        pcl15179_schedule(200,resize)
+                    end
+                    pcl15179_schedule(16,resize)
+                    return {panel=panel,place=function(widget,index)items[index]=widget;position(widget,index)end}
+                end,
+                section=function(state,parent,title)
+                    local frame=pcl151723_new(state.home,'VerticalBox')
+                    local rule=pcl151723_new(state.home,'Border');rule:SetBrushColor({R=.28,G=.25,B=.15,A=.8})
+                    local line=pcl151723_new(state.home,'SizeBox');line:SetHeightOverride(1);line:SetContent(rule)
+                    pcl151723_vadd(frame,line,0,14)
+                    local label=pcl151723_label(state.home,title,24,false);pcl151723_vadd(frame,label,0,12)
+                    local surface=pcl151723_new(state.home,'Border')
+                    surface:SetBrushColor({R=.006,G=.006,B=.004,A=.55});surface:SetPadding({Left=12,Top=8,Right=12,Bottom=12})
+                    local body=pcl151723_new(state.home,'VerticalBox');surface:SetContent(body)
+                    pcl151723_vadd(frame,surface,0,0);pcl151723_vadd(parent,frame,0,24)
+                    return body
+                end,
+                inset=function(state,parent,child)
+                    local frame=pcl151723_new(state.home,'Border')
+                    frame:SetBrushColor({R=.024,G=.023,B=.018,A=1});frame:SetPadding({Left=12,Top=8,Right=12,Bottom=8})
+                    frame:SetContent(child);pcl151723_vadd(parent,frame,4,12)
+                end,
+                card=function(state,parent,piece,selected,run)
+                    -- Selection owns plain preview widgets, never a stock inventory
+                    -- ViewModel. Keep the initialized hit-button style unchanged.
+                    local content=pcl151723_new(state.home,'VerticalBox')
+                    local preview=pcl151723_new(state.home,'Overlay')
+                    local image=pcl151723_new(state.home,'Image')
+                    local texture=piece.CachedPreviewImage
+                    local has_preview=is_valid(texture)
+                    if has_preview then image:SetBrushFromTexture(texture,true)end
+                    image:SetVisibility(has_preview and 3 or 1)
+                    local art_slot=preview:AddChildToOverlay(image);art_slot:SetHorizontalAlignment(0);art_slot:SetVerticalAlignment(0)
+                    if not has_preview then
+                        local placeholder=pcl151723_label(state.home,'No preview',20,true);placeholder:SetVisibility(3)
+                        local slot=preview:AddChildToOverlay(placeholder);slot:SetHorizontalAlignment(2);slot:SetVerticalAlignment(2)
+                    end
+                    local art=pcl151723_new(state.home,'SizeBox');art:SetHeightOverride(292);art:SetClipping(1);art:SetContent(preview)
+                    pcl151723_vadd(content,art,0,8)
+                    local title=pcl151723_label(state.home,pcl151762_text(piece:GetPieceNameWithFallback()),22,false)
+                    title:SetJustification(1);title:SetAutoWrapText(true);title:SetVisibility(3)
+                    local title_box=pcl151723_new(state.home,'SizeBox');title_box:SetHeightOverride(72);title_box:SetClipping(1);title_box:SetContent(title)
+                    pcl151723_vadd(content,title_box,0,2)
+                    local count=pcl151723_label(state.home,tostring(#piece.WeaponDesignDefinition.AppliedSwordParts)..' parts',20,true)
+                    count:SetJustification(1);count:SetVisibility(3);pcl151723_vadd(content,count,0,4)
+                    local caption=pcl151723_label(state.home,'',18,false)
+                    caption:SetJustification(1);caption:SetVisibility(3);pcl151723_vadd(content,caption,0,0)
+                    local surface=pcl151723_new(state.home,'Border')
+                    surface:SetBrushColor({R=.008,G=.008,B=.006,A=1});surface:SetPadding({Left=8,Top=8,Right=8,Bottom=8});surface:SetContent(content)
+                    local face=pcl151723_new(state.home,'Overlay')
+                    local visual=face:AddChildToOverlay(surface);visual:SetHorizontalAlignment(0);visual:SetVerticalAlignment(0)
+                    local hit=pcl151762_button(state,nil,'','home_extension',{run=run,page=state.folder_page})
+                    table.remove(state.buttons)
+                    state.extension_buttons=state.extension_buttons or {};state.extension_buttons[#state.extension_buttons+1]=hit
+                    hit:SetRenderOpacity(.001)
+                    local target=face:AddChildToOverlay(hit);target:SetHorizontalAlignment(0);target:SetVerticalAlignment(0)
+                    local border=pcl151723_new(state.home,'Border');border:SetPadding({Left=2,Top=2,Right=2,Bottom=2});border:SetContent(face)
+                    local box=pcl151723_new(state.home,'SizeBox');box:SetWidthOverride(320);box:SetHeightOverride(464);box:SetClipping(1);box:SetContent(border)
+                    parent:AddChild(box)
+                    local function set_selected(value)
+                        border:SetBrushColor(value and {R=.58,G=.51,B=.30,A=1}or {R=.19,G=.17,B=.11,A=1})
+                        caption:SetText(pcl15171_to_text(value and 'ASSIGNED' or ''))
+                    end
+                    set_selected(selected)
+                    return {widget=box,set_selected=set_selected}
+                end,
+
+                build_card=function(state,parent,group,members,open,edit,preview_path,remove)
+                    local body=pcl151723_new(state.home,'VerticalBox')
+                    local missing=0
+                    for _,member in ipairs(members)do if not is_valid(member.piece)then missing=missing+1 end end
+                    local frame=pcl151723_new(state.home,'Border')
+                    frame:SetBrushColor({R=.003,G=.003,B=.002,A=1});frame:SetPadding({Left=0,Top=0,Right=0,Bottom=0})
+                    local texture
+                    if preview_path then
+                        local file=io.open(preview_path,'rb')
+                        if file then
+                            file:close()
+                            local rendering=StaticFindObject('/Script/Engine.Default__KismetRenderingLibrary')
+                            local ok,value=pcall(function()return rendering:ImportFileAsTexture2D(state.home,preview_path)end)
+                            if ok and is_valid(value)then texture=value end
+                        end
+                    end
+                    if is_valid(texture)then
+                        local image=pcl151723_new(state.home,'Image');image:SetBrushFromTexture(texture,true);image:SetVisibility(3);frame:SetContent(image)
+                    else
+                        local label=pcl151723_label(state.home,'Save in Forge for preview',18,true)
+                        label:SetJustification(1);label:SetVisibility(3);frame:SetContent(label)
+                    end
+                    local preview=pcl151723_new(state.home,'SizeBox');preview:SetHeightOverride(292);preview:SetClipping(1);preview:SetContent(frame)
+                    pcl151723_vadd(body,preview,0,8)
+                    local title=pcl151723_label(state.home,group.name,22,false);title:SetJustification(1);title:SetAutoWrapText(true);title:SetVisibility(3)
+                    local heading=pcl151723_new(state.home,'SizeBox');heading:SetHeightOverride(80);heading:SetClipping(1);heading:SetContent(title)
+                    pcl151723_vadd(body,heading,0,2)
+                    local summary=pcl151723_label(state.home,tostring(#members)..' swords'..(missing>0 and (' / '..missing..' missing')or''),20,true)
+                    summary:SetJustification(1);summary:SetVisibility(3);pcl151723_vadd(body,summary,0,8)
+                    local row=pcl151723_new(state.home,'HorizontalBox')
+                    local actions={{caption='Open',run=open},{caption='Edit',run=edit}}
+                    for _,action in ipairs(actions)do
+                        local button=pcl151762_button(state,nil,action.caption,'home_extension',{run=action.run,page=state.folder_page})
+                        table.remove(state.buttons)
+                        state.extension_buttons=state.extension_buttons or {};state.extension_buttons[#state.extension_buttons+1]=button
+                        button:SetMinDimensions(0,44)
+                        if action.caption=='Open'then button:SetIsEnabled(missing==0)end
+                        pcl151723_hadd(row,button,true,4)
+                    end
+                    pcl151723_vadd(body,row,0,2)
+                    if remove then
+                        local button=pcl151762_button(state,nil,state.multi_delete_group==group.id and 'Confirm delete' or 'Delete group','home_extension',{run=remove,page=state.folder_page})
+                        table.remove(state.buttons)
+                        state.extension_buttons[#state.extension_buttons+1]=button
+                        button:SetMinDimensions(0,44)
+                        pcl151723_vadd(body,button,0,2)
+                    end
+                    local surface=pcl151723_new(state.home,'Border');surface:SetBrushColor({R=.008,G=.008,B=.006,A=1})
+                    surface:SetPadding({Left=10,Top=10,Right=10,Bottom=10});surface:SetContent(body)
+                    local active=state.multi_edit_group and state.multi_edit_group.id==group.id
+                    local border=pcl151723_new(state.home,'Border')
+                    border:SetBrushColor(active and {R=.58,G=.51,B=.30,A=1}or {R=.24,G=.21,B=.13,A=1})
+                    border:SetPadding({Left=2,Top=2,Right=2,Bottom=2});border:SetContent(surface)
+                    local box=pcl151723_new(state.home,'SizeBox');box:SetWidthOverride(320);box:SetHeightOverride(remove and 552 or 504);box:SetClipping(1);box:SetContent(border)
+                    parent:AddChild(box)
+                    return box
+                end,
+
+                button=function(state,parent,caption,run)
+                    local button=pcl151762_button(state,nil,caption,'home_extension',{run=run,page=state.folder_page})
+                    table.remove(state.buttons) -- extension lifetime follows the folder page
+                    state.extension_buttons=state.extension_buttons or {};state.extension_buttons[#state.extension_buttons+1]=button
+                    local frame=pcl151723_new(state.home,'Border');frame:SetBrushColor({R=.20,G=.18,B=.12,A=1});frame:SetPadding({Left=1,Top=1,Right=1,Bottom=1})
+                    local surface=pcl151723_new(state.home,'Border');surface:SetBrushColor({R=.016,G=.016,B=.012,A=1});surface:SetPadding({Left=0,Top=0,Right=0,Bottom=0})
+                    surface:SetContent(button);frame:SetContent(surface);pcl151723_vadd(parent,frame,4,6);return button
+                end,
+            })end)
             if not success then log('PCL_FOLDER_TAB_ADAPTER_ERROR '..tostring(message))end
         end
     end

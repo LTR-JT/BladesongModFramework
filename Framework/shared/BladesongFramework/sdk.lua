@@ -9,4 +9,8 @@ local facade=assert(loadfile(root..'contracts/v1.lua'))()(F)
 facade.GetSwordSnapshot=F.GetSwordSnapshot
 facade.BindMod=F.BindMod
 facade.SynchronizeSword=F.SynchronizeSword
+facade.CheckGameCompatibility=F.CheckGameCompatibility
+facade.GetGameService=F.GetGameService
+facade.HookGameEvent=F.HookGameEvent
+facade.StartIntegration=F.StartIntegration
 return facade

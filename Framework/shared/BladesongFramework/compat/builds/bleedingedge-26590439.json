@@ -7,5 +7,10 @@
   "status": "Bleeding Edge 26590439 identified; reflected capability probes available while native helpers are being verified.",
   "overrides": {},
   "legacy_pcl_native_verified": false,
-  "native_helpers": {}
+  "native_helpers": {},
+  "mod_data": {
+    "PreconstructionLibraryProbe": {
+      "direct_anchor": false
+    }
+  }
 }

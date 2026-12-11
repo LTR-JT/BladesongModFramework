@@ -1,5 +1,22 @@
 -- Shared host: a framework-only Creative/Story instance, or a PCL provider instance.
 local F,root,environment,options=...
+root=F.root or root
+-- Do not register reflected UI hooks before exact executable identification.
+-- Unsupported profiles lack the native lifetime validator used by the provider.
+if F.GetCompatibilityProfile and (not F.IsReady() or F.GetCompatibilityProfile()=='unknown')then
+    local proxy={environment=environment or {}}
+    local active
+    F.Ready(function()
+        if not F.CheckGameCompatibility('BladesongModFramework')then
+            print('[BMF Creative] UI disabled: this executable has no verified compatibility profile.\n')
+            return
+        end
+        active=assert(loadfile(root..'ui/creative_host.lua'))(F,root,environment,options)
+        proxy.environment=active.environment
+    end)
+    function proxy.Tick()if active then active.Tick()end end
+    return proxy
+end
 local C={};options=options or {}
 local E=environment or setmetatable({},{__index=_G})
 E.BMF_CREATIVE_FRAMEWORK=F;
@@ -136,6 +153,7 @@ if not options.provider then
 end
 assert(loadfile(root..'ui/creative_core.lua','t',E))()
 E.PCL151759_SCRIPT_READY=true
+if options.provider and F._set and F._get then F._set('creative_provider_epoch',F._get('epoch'))end
 if not options.provider then
  RegisterHook('/Script/CommonUI.CommonButtonBase:HandleButtonClicked',function(context)
   local button=E.pcl151114_unwrap(context);if not valid(button)then return end
@@ -150,7 +168,8 @@ end
 function C.Tick()
  if options.provider or not F.IsReady()then return end
  for _,mod in ipairs(F.GetRegisteredMods())do
-  if mod.id=='PreconstructionLibraryProbe'and mod.enabled~=false then
+  if mod.id=='PreconstructionLibraryProbe'and mod.enabled~=false and
+     (not F._get or F._get('creative_provider_epoch')==F._get('epoch')and F._get('creative_provider_epoch')~=nil)then
    if E.PCL151762_HOME then E.pcl151762_cleanup_home()end
    return
   end

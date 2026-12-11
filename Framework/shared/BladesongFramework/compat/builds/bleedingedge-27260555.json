@@ -1,0 +1,1930 @@
+{
+  "schema_version": 1,
+  "id": "bleedingedge-27260555",
+  "branch": "bleedingedge",
+  "buildid": "27260555",
+  "sha256": "309b3f1c0406e524425c8fdf72a0e71599de09c08c74843225c2e2d311a68acf",
+  "status": "Bleeding Edge 27260555: 49 instruction guards, 15 call targets, three globals and critical reflected layouts audited; six native fixtures pass. Blade interaction Actor promotion handled. Live gameplay verification pending.",
+  "overrides": {},
+  "legacy_pcl_native_verified": false,
+  "native_helpers": {
+    "pcl_held_upload_151725b.dll": {
+      "verified": true,
+      "path": "native/27260555/pcl_held_upload_151725b.dll"
+    },
+    "pcl_blade_library_151761.dll": {
+      "verified": true,
+      "path": "native/27260555/pcl_blade_library_151761.dll"
+    },
+    "pcl_anchor_catalogue_patch_15170.dll": {
+      "verified": true,
+      "path": "native/27260555/pcl_anchor_catalogue_patch_15170.dll"
+    },
+    "pcl_anchor_socket_151741.dll": {
+      "verified": true,
+      "path": "native/27260555/pcl_anchor_socket_151741.dll"
+    },
+    "pcl_anchor_reload_151756.dll": {
+      "verified": true,
+      "path": "native/27260555/pcl_anchor_reload_151756.dll"
+    },
+    "pcl_download_capture_151762.dll": {
+      "path": "native/27260555/pcl_download_capture_151762.dll",
+      "verified": true
+    },
+    "pcl_local_cache_151733.dll": {
+      "verified": true,
+      "path": "native/27260555/pcl_local_cache_151733.dll"
+    },
+    "forge_scene.dll": {
+      "verified": true,
+      "path": "native/27260555/forge_scene.dll",
+      "probe": true
+    }
+  },
+  "mod_data": {
+    "PreconstructionLibraryProbe": {
+      "direct_anchor": false,
+      "reflected_layouts": {
+        "FSwordPartData": {
+          "fields": {
+            "DisplayName": {
+              "offset": 16,
+              "size": 16,
+              "declaration": "FText DisplayName;"
+            },
+            "Status": {
+              "offset": 32,
+              "size": 1,
+              "declaration": "ESwordPartStatus Status;"
+            },
+            "Type": {
+              "offset": 33,
+              "size": 1,
+              "declaration": "ESwordPartType Type;"
+            },
+            "RenderAsset": {
+              "offset": 40,
+              "size": 40,
+              "declaration": "TSoftObjectPtr<class UStreamableRenderAsset> RenderAsset;"
+            },
+            "Book": {
+              "offset": 80,
+              "size": 8,
+              "declaration": "class USwordPartBook* Book;"
+            },
+            "bHandGrip": {
+              "offset": 88,
+              "size": 1,
+              "declaration": "bool bHandGrip;"
+            },
+            "bPreventPlacingOnSurfaces": {
+              "offset": 89,
+              "size": 1,
+              "declaration": "bool bPreventPlacingOnSurfaces;"
+            },
+            "bWrapAroundBlade": {
+              "offset": 90,
+              "size": 1,
+              "declaration": "bool bWrapAroundBlade;"
+            },
+            "RotationHandlePosition": {
+              "offset": 92,
+              "size": 4,
+              "declaration": "float RotationHandlePosition;"
+            },
+            "BendingAxis": {
+              "offset": 96,
+              "size": 1,
+              "declaration": "uint8 BendingAxis;"
+            },
+            "BendingHandleBoneName": {
+              "offset": 100,
+              "size": 8,
+              "declaration": "FName BendingHandleBoneName;"
+            },
+            "BendingHandleOffset": {
+              "offset": 108,
+              "size": 8,
+              "declaration": "FVector2f BendingHandleOffset;"
+            },
+            "LegacyArcLength": {
+              "offset": 116,
+              "size": 4,
+              "declaration": "float LegacyArcLength;"
+            },
+            "bIsAuthoredBent": {
+              "offset": 120,
+              "size": 1,
+              "declaration": "bool bIsAuthoredBent;"
+            },
+            "BendingSocketTransform": {
+              "offset": 128,
+              "size": 96,
+              "declaration": "FTransform BendingSocketTransform;"
+            },
+            "Blueprint": {
+              "offset": 224,
+              "size": 8,
+              "declaration": "TSubclassOf<class ASwordPartActor> Blueprint;"
+            },
+            "bHasBakedTextures": {
+              "offset": 232,
+              "size": 1,
+              "declaration": "bool bHasBakedTextures;"
+            },
+            "bSeamlessUVsAreTheSameAsBaked": {
+              "offset": 233,
+              "size": 1,
+              "declaration": "bool bSeamlessUVsAreTheSameAsBaked;"
+            },
+            "MeshNormalMap": {
+              "offset": 240,
+              "size": 40,
+              "declaration": "TSoftObjectPtr<class UStreamableRenderAsset> MeshNormalMap;"
+            },
+            "MeshAmbientOcclusionMap": {
+              "offset": 280,
+              "size": 40,
+              "declaration": "TSoftObjectPtr<class UStreamableRenderAsset> MeshAmbientOcclusionMap;"
+            },
+            "VOffsetHandling": {
+              "offset": 320,
+              "size": 1,
+              "declaration": "EPartVOffsetHandling VOffsetHandling;"
+            },
+            "MeshTilingTextureUVScaling": {
+              "offset": 321,
+              "size": 1,
+              "declaration": "ETilingTextureUVScaleDirection MeshTilingTextureUVScaling;"
+            },
+            "ThumbnailWorldOffset": {
+              "offset": 328,
+              "size": 24,
+              "declaration": "FVector ThumbnailWorldOffset;"
+            },
+            "bDisplayUpright": {
+              "offset": 352,
+              "size": 1,
+              "declaration": "bool bDisplayUpright;"
+            },
+            "bHasPrimarySlot": {
+              "offset": 353,
+              "size": 1,
+              "declaration": "bool bHasPrimarySlot;"
+            },
+            "ForcedSlotFlippedState": {
+              "offset": 360,
+              "size": 80,
+              "declaration": "TMap<FName, bool> ForcedSlotFlippedState;"
+            },
+            "Slots": {
+              "offset": 440,
+              "size": 16,
+              "declaration": "TArray<FSwordPartSlot> Slots;"
+            },
+            "SlotsHistory": {
+              "offset": 456,
+              "size": 16,
+              "declaration": "TArray<FSlotHistoryEntry> SlotsHistory;"
+            },
+            "SurfaceArea": {
+              "offset": 472,
+              "size": 4,
+              "declaration": "float SurfaceArea;"
+            },
+            "Volume": {
+              "offset": 476,
+              "size": 4,
+              "declaration": "float Volume;"
+            },
+            "Centroid": {
+              "offset": 480,
+              "size": 12,
+              "declaration": "FVector3f Centroid;"
+            },
+            "Anisotropy": {
+              "offset": 492,
+              "size": 12,
+              "declaration": "FVector3f Anisotropy;"
+            },
+            "Hotkey": {
+              "offset": 504,
+              "size": 24,
+              "declaration": "FKey Hotkey;"
+            },
+            "HighPolyMesh": {
+              "offset": 528,
+              "size": 40,
+              "declaration": "TSoftObjectPtr<class UStreamableRenderAsset> HighPolyMesh;"
+            },
+            "PropertyLayers": {
+              "offset": 568,
+              "size": 80,
+              "declaration": "TMap<FName, FSwordPartPropertyLayer> PropertyLayers;"
+            }
+          },
+          "functions": []
+        },
+        "FAppliedSwordPart": {
+          "fields": {
+            "SwordPart": {
+              "offset": 0,
+              "size": 8,
+              "declaration": "FName SwordPart;"
+            },
+            "SwordMaterial": {
+              "offset": 8,
+              "size": 8,
+              "declaration": "FName SwordMaterial;"
+            },
+            "Polish": {
+              "offset": 16,
+              "size": 4,
+              "declaration": "float Polish;"
+            },
+            "bPending": {
+              "offset": 44,
+              "size": 1,
+              "declaration": "bool bPending;"
+            },
+            "InventorySwordPart": {
+              "offset": 48,
+              "size": 8,
+              "declaration": "class UInventorySwordPart* InventorySwordPart;"
+            },
+            "Scale": {
+              "offset": 56,
+              "size": 4,
+              "declaration": "float Scale;"
+            },
+            "Rotation": {
+              "offset": 60,
+              "size": 4,
+              "declaration": "int32 Rotation;"
+            },
+            "Sink": {
+              "offset": 64,
+              "size": 4,
+              "declaration": "float Sink;"
+            },
+            "Deflection": {
+              "offset": 80,
+              "size": 32,
+              "declaration": "FQuat Deflection;"
+            },
+            "CurvatureVals": {
+              "offset": 112,
+              "size": 8,
+              "declaration": "FVector2f CurvatureVals;"
+            },
+            "CircleRotations": {
+              "offset": 128,
+              "size": 64,
+              "declaration": "FQuat CircleRotations;"
+            },
+            "Stretch": {
+              "offset": 192,
+              "size": 8,
+              "declaration": "float Stretch;"
+            },
+            "bIsInFlippedSlot": {
+              "offset": 200,
+              "size": 1,
+              "declaration": "bool bIsInFlippedSlot;"
+            },
+            "bManualFlip": {
+              "offset": 201,
+              "size": 1,
+              "declaration": "bool bManualFlip;"
+            },
+            "SlotChildren": {
+              "offset": 208,
+              "size": 16,
+              "declaration": "TArray<int32> SlotChildren;"
+            },
+            "FreeChildren": {
+              "offset": 224,
+              "size": 16,
+              "declaration": "TArray<FFreeSwordPartData> FreeChildren;"
+            },
+            "Curvature": {
+              "offset": 240,
+              "size": 8,
+              "declaration": "float Curvature;"
+            },
+            "SwordPartData": {
+              "offset": 248,
+              "size": 16,
+              "declaration": "FDataTableRowHandle SwordPartData;"
+            },
+            "SwordMaterialData": {
+              "offset": 264,
+              "size": 16,
+              "declaration": "FDataTableRowHandle SwordMaterialData;"
+            },
+            "SlotsVersion": {
+              "offset": 280,
+              "size": 4,
+              "declaration": "int32 SlotsVersion;"
+            },
+            "Tags": {
+              "offset": 288,
+              "size": 16,
+              "declaration": "TArray<FName> Tags;"
+            }
+          },
+          "functions": []
+        },
+        "FWeaponDesignDefinition": {
+          "fields": {
+            "DataVersion": {
+              "offset": 0,
+              "size": 4,
+              "declaration": "int32 DataVersion;"
+            },
+            "TimeToGridSpaceScale": {
+              "offset": 8,
+              "size": 4,
+              "declaration": "float TimeToGridSpaceScale;"
+            },
+            "RootSwordPartIdx": {
+              "offset": 112,
+              "size": 4,
+              "declaration": "int32 RootSwordPartIdx;"
+            },
+            "BladeMaterial": {
+              "offset": 116,
+              "size": 8,
+              "declaration": "FName BladeMaterial;"
+            },
+            "AppliedAbilities": {
+              "offset": 128,
+              "size": 16,
+              "declaration": "TArray<FAppliedSwordmakingAbility> AppliedAbilities;"
+            },
+            "BladeSwordParts": {
+              "offset": 144,
+              "size": 16,
+              "declaration": "TArray<FBladeSwordPartData> BladeSwordParts;"
+            },
+            "AppliedSwordParts": {
+              "offset": 160,
+              "size": 16,
+              "declaration": "TArray<FAppliedSwordPart> AppliedSwordParts;"
+            },
+            "Version": {
+              "offset": 176,
+              "size": 4,
+              "declaration": "EWeaponDesignDefinitionVersion Version;"
+            }
+          },
+          "functions": []
+        },
+        "UPiece": {
+          "fields": {
+            "WeaponDesignDefinition": {
+              "offset": 48,
+              "size": 264,
+              "declaration": "FWeaponDesignDefinition WeaponDesignDefinition;"
+            },
+            "CurrentSwordmakingStage": {
+              "offset": 312,
+              "size": 4,
+              "declaration": "int32 CurrentSwordmakingStage;"
+            },
+            "CurrentSideEditingMode": {
+              "offset": 316,
+              "size": 1,
+              "declaration": "EBladeSide CurrentSideEditingMode;"
+            },
+            "PhysicalValues": {
+              "offset": 320,
+              "size": 80,
+              "declaration": "TMap<FName, double> PhysicalValues;"
+            },
+            "RawGameplayValues": {
+              "offset": 400,
+              "size": 80,
+              "declaration": "TMap<FName, float> RawGameplayValues;"
+            },
+            "GameplayValues": {
+              "offset": 480,
+              "size": 80,
+              "declaration": "TMap<FName, float> GameplayValues;"
+            },
+            "ResourceFactors": {
+              "offset": 720,
+              "size": 80,
+              "declaration": "TMap<FName, FResourceFactors> ResourceFactors;"
+            },
+            "ResourcesPaid": {
+              "offset": 800,
+              "size": 80,
+              "declaration": "TMap<FName, int32> ResourcesPaid;"
+            },
+            "CameraTransforms": {
+              "offset": 880,
+              "size": 16,
+              "declaration": "TArray<FForgeModeCameraTransform> CameraTransforms;"
+            },
+            "PieceId": {
+              "offset": 896,
+              "size": 8,
+              "declaration": "int64 PieceId;"
+            },
+            "Name": {
+              "offset": 904,
+              "size": 16,
+              "declaration": "FText Name;"
+            },
+            "BilletResourceCost": {
+              "offset": 920,
+              "size": 4,
+              "declaration": "int32 BilletResourceCost;"
+            },
+            "AssignedCommission": {
+              "offset": 928,
+              "size": 8,
+              "declaration": "class URunningCommission* AssignedCommission;"
+            },
+            "AppliedQuenchLiquidItem": {
+              "offset": 936,
+              "size": 8,
+              "declaration": "class UItemQuenchLiquid* AppliedQuenchLiquidItem;"
+            },
+            "AppliedForgingRecipeItems": {
+              "offset": 944,
+              "size": 80,
+              "declaration": "TMap<int32, UItemCraftingRecipeForging*> AppliedForgingRecipeItems;"
+            },
+            "CachedPreviewImage": {
+              "offset": 1024,
+              "size": 8,
+              "declaration": "class UTexture2D* CachedPreviewImage;"
+            },
+            "CustomerNameForCreativeMode": {
+              "offset": 1112,
+              "size": 16,
+              "declaration": "FText CustomerNameForCreativeMode;"
+            }
+          },
+          "functions": [
+            "FText GetPieceNameWithFallback();",
+            "FText GetRawPieceName();",
+            "TArray<FAppliedSwordPart> GetAppliedSwordParts();",
+            "bool HasPoint();",
+            "bool HasTrait(FName Trait);",
+            "bool HasUnpaidResourceCost();",
+            "bool IsSharp();",
+            "class UItemCraftingRecipeForging* GetRecipeItem(int32 Slot);",
+            "class UItemQuenchLiquid* GetQuenchLiquidItem();",
+            "class URunningCommission* GetCommission();",
+            "class UTexture2D* GetPreviewImage();",
+            "float SumResourceFactors(FName FactorName);",
+            "int32 CountSwordParts(class USwordPartSelector* Selector, bool bUnique);",
+            "int32 GetNumAppliedAbilities();",
+            "int32 GetNumRecipeSlots();",
+            "int32 GetNumSwordParts();",
+            "int64 GetPieceId();",
+            "void GetPaidAndUnpaidResourceCosts(TMap<FName, FIntPoint>& OutResources);",
+            "void ManualFixup();",
+            "void SetQuenchLiquidItem(const class UItemQuenchLiquid* QuenchLiquidItem);",
+            "void SetRecipeItem(int32 Slot, const class UItemCraftingRecipeForging* RecipeItem);"
+          ]
+        },
+        "ABladeMesh": {
+          "fields": {
+            "IndicesPerSample": {
+              "offset": 712,
+              "size": 4,
+              "declaration": "int32 IndicesPerSample;"
+            },
+            "VertexCount": {
+              "offset": 716,
+              "size": 4,
+              "declaration": "int32 VertexCount;"
+            },
+            "PolyCount": {
+              "offset": 720,
+              "size": 4,
+              "declaration": "int32 PolyCount;"
+            },
+            "bUseAsyncCooking": {
+              "offset": 724,
+              "size": 1,
+              "declaration": "bool bUseAsyncCooking;"
+            },
+            "SampleDensity": {
+              "offset": 728,
+              "size": 4,
+              "declaration": "float SampleDensity;"
+            },
+            "bUseSamplesFromAbilities": {
+              "offset": 732,
+              "size": 1,
+              "declaration": "bool bUseSamplesFromAbilities;"
+            },
+            "bMergeSamplesFromAbilities": {
+              "offset": 733,
+              "size": 1,
+              "declaration": "bool bMergeSamplesFromAbilities;"
+            },
+            "bAutoAdjustSampleDensity": {
+              "offset": 734,
+              "size": 1,
+              "declaration": "bool bAutoAdjustSampleDensity;"
+            },
+            "bSimplifiedNormals": {
+              "offset": 735,
+              "size": 1,
+              "declaration": "bool bSimplifiedNormals;"
+            },
+            "bExtendedNeighborhood": {
+              "offset": 736,
+              "size": 1,
+              "declaration": "bool bExtendedNeighborhood;"
+            },
+            "bNormalizeFaceNormal": {
+              "offset": 737,
+              "size": 1,
+              "declaration": "bool bNormalizeFaceNormal;"
+            },
+            "NormalMaxStepsLen": {
+              "offset": 740,
+              "size": 4,
+              "declaration": "int32 NormalMaxStepsLen;"
+            },
+            "NormalMaxStepsSide": {
+              "offset": 744,
+              "size": 4,
+              "declaration": "int32 NormalMaxStepsSide;"
+            },
+            "NormalDesiredDistanceLen": {
+              "offset": 748,
+              "size": 4,
+              "declaration": "float NormalDesiredDistanceLen;"
+            },
+            "NormalDesiredDistanceSide": {
+              "offset": 752,
+              "size": 4,
+              "declaration": "float NormalDesiredDistanceSide;"
+            },
+            "DebugNormal": {
+              "offset": 756,
+              "size": 4,
+              "declaration": "int32 DebugNormal;"
+            },
+            "ProceduralMeshComponent": {
+              "offset": 760,
+              "size": 8,
+              "declaration": "class UProceduralMeshComponent* ProceduralMeshComponent;"
+            },
+            "TangProceduralMeshComponent": {
+              "offset": 768,
+              "size": 8,
+              "declaration": "class UProceduralMeshComponent* TangProceduralMeshComponent;"
+            },
+            "Piece": {
+              "offset": 776,
+              "size": 8,
+              "declaration": "class UPiece* Piece;"
+            },
+            "SwordParts": {
+              "offset": 792,
+              "size": 80,
+              "declaration": "TMap<ASwordPartActor*, FCrossSectionSpaceTransform> SwordParts;"
+            }
+          },
+          "functions": []
+        },
+        "AForgeMode": {
+          "fields": {
+            "OnSwordmakingStageChangedDelegate": {
+              "offset": 688,
+              "size": 16,
+              "declaration": "FForgeModeOnSwordmakingStageChangedDelegate OnSwordmakingStageChangedDelegate;"
+            },
+            "RotationPivot": {
+              "offset": 720,
+              "size": 8,
+              "declaration": "class USceneComponent* RotationPivot;"
+            },
+            "TranslationPivot": {
+              "offset": 728,
+              "size": 8,
+              "declaration": "class USceneComponent* TranslationPivot;"
+            },
+            "MaterialParameterCollection": {
+              "offset": 736,
+              "size": 8,
+              "declaration": "class UMaterialParameterCollection* MaterialParameterCollection;"
+            },
+            "ApparentCenterOfRotation": {
+              "offset": 744,
+              "size": 4,
+              "declaration": "float ApparentCenterOfRotation;"
+            },
+            "BaseMomentOfInertia": {
+              "offset": 748,
+              "size": 4,
+              "declaration": "float BaseMomentOfInertia;"
+            },
+            "ForgeModeFrontendClass": {
+              "offset": 752,
+              "size": 8,
+              "declaration": "TSubclassOf<class AForgeModeFrontend> ForgeModeFrontendClass;"
+            },
+            "ForgeModeFrontend": {
+              "offset": 760,
+              "size": 8,
+              "declaration": "class AForgeModeFrontend* ForgeModeFrontend;"
+            },
+            "BladeMeshClass": {
+              "offset": 768,
+              "size": 8,
+              "declaration": "TSubclassOf<class ABladeMesh> BladeMeshClass;"
+            },
+            "BladeMesh": {
+              "offset": 776,
+              "size": 8,
+              "declaration": "class ABladeMesh* BladeMesh;"
+            },
+            "TutorialBladeShapeClass": {
+              "offset": 784,
+              "size": 8,
+              "declaration": "TSubclassOf<class ATutorialBladeShape> TutorialBladeShapeClass;"
+            },
+            "TutorialBladeShape": {
+              "offset": 792,
+              "size": 8,
+              "declaration": "class ATutorialBladeShape* TutorialBladeShape;"
+            },
+            "RootSwordPartActor": {
+              "offset": 800,
+              "size": 8,
+              "declaration": "class ASwordPartActor* RootSwordPartActor;"
+            },
+            "PreviewImageCaptureClass": {
+              "offset": 808,
+              "size": 8,
+              "declaration": "TSubclassOf<class APiecePreviewImageCapture> PreviewImageCaptureClass;"
+            },
+            "PreviewImageCapture": {
+              "offset": 816,
+              "size": 8,
+              "declaration": "class APiecePreviewImageCapture* PreviewImageCapture;"
+            },
+            "SwordOutlineCaptureClass": {
+              "offset": 824,
+              "size": 8,
+              "declaration": "TSubclassOf<class ASwordOutlineCapture> SwordOutlineCaptureClass;"
+            },
+            "SwordOutlineCapture": {
+              "offset": 832,
+              "size": 8,
+              "declaration": "class ASwordOutlineCapture* SwordOutlineCapture;"
+            },
+            "SwordPartDefaultMaterialOverrides": {
+              "offset": 840,
+              "size": 80,
+              "declaration": "TMap<FName, FName> SwordPartDefaultMaterialOverrides;"
+            },
+            "SwordOutlineMatchTrait": {
+              "offset": 920,
+              "size": 8,
+              "declaration": "FName SwordOutlineMatchTrait;"
+            },
+            "bSupressFrontendUpdate": {
+              "offset": 960,
+              "size": 1,
+              "declaration": "bool bSupressFrontendUpdate;"
+            },
+            "Environments": {
+              "offset": 976,
+              "size": 16,
+              "declaration": "TArray<TSoftObjectPtr<class UWorld>> Environments;"
+            },
+            "BackDropLightEnvironments": {
+              "offset": 992,
+              "size": 16,
+              "declaration": "TArray<TSoftObjectPtr<class UWorld>> BackDropLightEnvironments;"
+            },
+            "LightEnvironments": {
+              "offset": 1008,
+              "size": 16,
+              "declaration": "TArray<TSoftObjectPtr<class UWorld>> LightEnvironments;"
+            },
+            "CurrentEnvironment": {
+              "offset": 1024,
+              "size": 8,
+              "declaration": "class ULevelStreamingDynamic* CurrentEnvironment;"
+            },
+            "LoadingEnvironment": {
+              "offset": 1040,
+              "size": 8,
+              "declaration": "class ULevelStreamingDynamic* LoadingEnvironment;"
+            },
+            "CurrentLightEnvironment": {
+              "offset": 1048,
+              "size": 8,
+              "declaration": "class ULevelStreamingDynamic* CurrentLightEnvironment;"
+            },
+            "LoadingLightEnvironment": {
+              "offset": 1056,
+              "size": 8,
+              "declaration": "class ULevelStreamingDynamic* LoadingLightEnvironment;"
+            },
+            "Piece": {
+              "offset": 1064,
+              "size": 8,
+              "declaration": "class UPiece* Piece;"
+            },
+            "PommelPosition": {
+              "offset": 1072,
+              "size": 24,
+              "declaration": "FVector PommelPosition;"
+            },
+            "bFinalPiecePresentationEnabled": {
+              "offset": 1096,
+              "size": 1,
+              "declaration": "bool bFinalPiecePresentationEnabled;"
+            },
+            "CamSpeed": {
+              "offset": 1100,
+              "size": 4,
+              "declaration": "float CamSpeed;"
+            },
+            "StartCamTransform": {
+              "offset": 1104,
+              "size": 40,
+              "declaration": "FForgeModeCameraTransform StartCamTransform;"
+            },
+            "EndCamTransform": {
+              "offset": 1144,
+              "size": 40,
+              "declaration": "FForgeModeCameraTransform EndCamTransform;"
+            },
+            "FinalPiecePresentationLightEnvironment": {
+              "offset": 1184,
+              "size": 40,
+              "declaration": "TSoftObjectPtr<class UWorld> FinalPiecePresentationLightEnvironment;"
+            },
+            "SwordmakingStages": {
+              "offset": 1232,
+              "size": 16,
+              "declaration": "TArray<FName> SwordmakingStages;"
+            }
+          },
+          "functions": [
+            "FVector GetPommelPosition();",
+            "bool CanSell(TArray<FText>& Reasons);",
+            "bool FindSwordPartSlot(const FDataTableRowHandle& SwordPartData, class ASwordPartActor*& OutParent, int8& OutSlot);",
+            "bool Is3DEnvironment();",
+            "bool IsViewOnly();",
+            "bool StageHasFeature(FName Feature);",
+            "class ABladeMesh* GetBladeMesh();",
+            "class AForgeModeFrontend* GetFrontend();",
+            "class ASwordPartActor* GetRootSwordPartActor();",
+            "class UPiece* GetPiece();",
+            "class USceneComponent* GetRotationPivot();",
+            "class USceneComponent* GetTranslationPivot();",
+            "void Commit();",
+            "void EnvironmentLoaded();",
+            "void Exit();",
+            "void LightEnvironmentHidden();",
+            "void LightEnvironmentLoaded();",
+            "void NextEnvironment();",
+            "void NextLightingSetup();",
+            "void NextStage();",
+            "void OnSwordmakingStageChanged();",
+            "void PrepareFinalPiecePresentation();",
+            "void PreparePiecePreviewScene();",
+            "void PreviousStage();",
+            "void ResetPiece();",
+            "void RestoreAfterPiecePreview();",
+            "void Sell();",
+            "void SerializeSwordPartActorsToData();",
+            "void SetStage(FName Stage);",
+            "void SnapPiecePreview();",
+            "void TriggerOnPreviewCaptureTaken();",
+            "void UnloadEnvironment();"
+          ]
+        },
+        "AForgeModeFrontend": {
+          "fields": {
+            "CameraHandling": {
+              "offset": 696,
+              "size": 8,
+              "declaration": "class UForgeModeCameraHandlingComponent* CameraHandling;"
+            },
+            "SwordPartHandling": {
+              "offset": 704,
+              "size": 8,
+              "declaration": "class USwordPartHandlingComponent* SwordPartHandling;"
+            },
+            "BladeInteractionClasses": {
+              "offset": 712,
+              "size": 16,
+              "declaration": "TArray<TSubclassOf<class ABladeInteractionComponentBase>> BladeInteractionClasses;"
+            },
+            "CurrentBladeInteractionClassIndex": {
+              "offset": 728,
+              "size": 4,
+              "declaration": "int32 CurrentBladeInteractionClassIndex;"
+            },
+            "BladeInteraction": {
+              "offset": 736,
+              "size": 8,
+              "declaration": "class ABladeInteractionComponentBase* BladeInteraction;"
+            },
+            "InteractableManager": {
+              "offset": 744,
+              "size": 8,
+              "declaration": "class AInteractableManager* InteractableManager;"
+            },
+            "bExplodeParts": {
+              "offset": 776,
+              "size": 1,
+              "declaration": "bool bExplodeParts;"
+            },
+            "ExplodePartAmount": {
+              "offset": 780,
+              "size": 4,
+              "declaration": "float ExplodePartAmount;"
+            },
+            "ExplodePartSpeed": {
+              "offset": 784,
+              "size": 4,
+              "declaration": "float ExplodePartSpeed;"
+            },
+            "ExplodePartExponent": {
+              "offset": 788,
+              "size": 4,
+              "declaration": "float ExplodePartExponent;"
+            },
+            "bDebugHotkeys": {
+              "offset": 796,
+              "size": 1,
+              "declaration": "bool bDebugHotkeys;"
+            },
+            "bDebugHideTang": {
+              "offset": 797,
+              "size": 1,
+              "declaration": "bool bDebugHideTang;"
+            },
+            "IntensityColor": {
+              "offset": 800,
+              "size": 4,
+              "declaration": "FColor IntensityColor;"
+            },
+            "RegularThickness": {
+              "offset": 804,
+              "size": 4,
+              "declaration": "float RegularThickness;"
+            },
+            "HighlightThickness": {
+              "offset": 808,
+              "size": 4,
+              "declaration": "float HighlightThickness;"
+            },
+            "ExtraControlThicknessFactor": {
+              "offset": 812,
+              "size": 4,
+              "declaration": "float ExtraControlThicknessFactor;"
+            },
+            "BlendHandleBracketWidth": {
+              "offset": 816,
+              "size": 4,
+              "declaration": "float BlendHandleBracketWidth;"
+            },
+            "bDebugRenderCurvedBladeSpine": {
+              "offset": 820,
+              "size": 1,
+              "declaration": "bool bDebugRenderCurvedBladeSpine;"
+            },
+            "DebugRenderVertex": {
+              "offset": 821,
+              "size": 1,
+              "declaration": "ECrossSectionVertex DebugRenderVertex;"
+            },
+            "ForgeMode": {
+              "offset": 880,
+              "size": 8,
+              "declaration": "class AForgeMode* ForgeMode;"
+            },
+            "InteractableElementRangeClass": {
+              "offset": 888,
+              "size": 8,
+              "declaration": "TSubclassOf<class AInteractableElement> InteractableElementRangeClass;"
+            },
+            "InteractableElementBlendClass": {
+              "offset": 896,
+              "size": 8,
+              "declaration": "TSubclassOf<class AInteractableElement> InteractableElementBlendClass;"
+            },
+            "InteractableElementDefaultClass": {
+              "offset": 904,
+              "size": 8,
+              "declaration": "TSubclassOf<class AInteractableElement> InteractableElementDefaultClass;"
+            },
+            "BladeMaterialParameterCollection": {
+              "offset": 912,
+              "size": 8,
+              "declaration": "class UMaterialParameterCollection* BladeMaterialParameterCollection;"
+            },
+            "ForgeModeUiClass": {
+              "offset": 920,
+              "size": 8,
+              "declaration": "TSubclassOf<class UUWForgeMode> ForgeModeUiClass;"
+            },
+            "ForgeModeUi": {
+              "offset": 928,
+              "size": 8,
+              "declaration": "class UUWForgeMode* ForgeModeUi;"
+            },
+            "WatermarkUiClass": {
+              "offset": 936,
+              "size": 8,
+              "declaration": "TSubclassOf<class UUserWidget> WatermarkUiClass;"
+            },
+            "WatermarkUi": {
+              "offset": 944,
+              "size": 8,
+              "declaration": "class UUserWidget* WatermarkUi;"
+            },
+            "Piece": {
+              "offset": 952,
+              "size": 8,
+              "declaration": "class UPiece* Piece;"
+            },
+            "CachedSwordRatings": {
+              "offset": 960,
+              "size": 80,
+              "declaration": "TMap<FName, int32> CachedSwordRatings;"
+            },
+            "AbilityToEdit": {
+              "offset": 1040,
+              "size": 4,
+              "declaration": "int32 AbilityToEdit;"
+            },
+            "AudioConfiguration": {
+              "offset": 1048,
+              "size": 8,
+              "declaration": "class UForgeModeAudioConfiguration* AudioConfiguration;"
+            },
+            "AudioComponentBladeManipulateLoop": {
+              "offset": 1056,
+              "size": 8,
+              "declaration": "class UAudioComponent* AudioComponentBladeManipulateLoop;"
+            },
+            "NSMetalGlow": {
+              "offset": 1064,
+              "size": 8,
+              "declaration": "class UNiagaraSystem* NSMetalGlow;"
+            },
+            "NSMetalGlowInstance": {
+              "offset": 1072,
+              "size": 8,
+              "declaration": "class UNiagaraComponent* NSMetalGlowInstance;"
+            },
+            "NSFlyingSparks": {
+              "offset": 1080,
+              "size": 8,
+              "declaration": "class UNiagaraSystem* NSFlyingSparks;"
+            },
+            "DefaultMaterialSelector": {
+              "offset": 1088,
+              "size": 8,
+              "declaration": "class UMaterialSelectorAsset* DefaultMaterialSelector;"
+            },
+            "MaterialSelectorOverrides": {
+              "offset": 1096,
+              "size": 80,
+              "declaration": "TMap<ESwordPartType, UMaterialSelectorAsset*> MaterialSelectorOverrides;"
+            },
+            "NSBurstEmbersWorld": {
+              "offset": 1176,
+              "size": 8,
+              "declaration": "class UNiagaraSystem* NSBurstEmbersWorld;"
+            },
+            "NSBurstEmbersSword": {
+              "offset": 1184,
+              "size": 8,
+              "declaration": "class UNiagaraSystem* NSBurstEmbersSword;"
+            }
+          },
+          "functions": [
+            "FText GetBladeMaterialTitle();",
+            "bool CanAttachSwordParts();",
+            "bool CanDeleteAbility();",
+            "bool CanDetachSwordParts();",
+            "bool CanReverseHammer();",
+            "bool DeleteSwordmakingAbility(bool bSoftDelete);",
+            "bool IsCurrentlyEditing();",
+            "class UUWForgeMode* GetUI();",
+            "void CreateAbility(const FDataTableRowHandle& Handle);",
+            "void OnInitialized();",
+            "void PrepareFinalPiecePresentation();",
+            "void RotateSword();",
+            "void SetAppliedAbilityToEdit(int32 Index, bool bBrandNew);",
+            "void SetDebugHideTang(bool bInDebugHideTang);",
+            "void SetSwordPartMaterialPolish(const float NewValue);",
+            "void SetSwordPartMaterialPolishWithNotify(const float NewValue);",
+            "void SwapToNextBladeInteraction(int32 NextIndex);",
+            "void ToggleBladeSide();",
+            "void ToggleDebugHideTang();",
+            "void ToggleDebugHotkeys();",
+            "void ToggleDrawPhysicsExtras();",
+            "void ToggleEditingDirection();"
+          ]
+        },
+        "ABladesongGameMode": {
+          "fields": {
+            "OnFadedToBlack": {
+              "offset": 864,
+              "size": 16,
+              "declaration": "FBladesongGameModeOnFadedToBlack OnFadedToBlack;"
+            },
+            "OnFadedFromBlack": {
+              "offset": 880,
+              "size": 16,
+              "declaration": "FBladesongGameModeOnFadedFromBlack OnFadedFromBlack;"
+            },
+            "InstantiatedActors": {
+              "offset": 896,
+              "size": 16,
+              "declaration": "TArray<AActor*> InstantiatedActors;"
+            },
+            "HomeScreenClass": {
+              "offset": 912,
+              "size": 8,
+              "declaration": "TSubclassOf<class AHomeScreen> HomeScreenClass;"
+            },
+            "NewDayScreenClass": {
+              "offset": 920,
+              "size": 8,
+              "declaration": "TSubclassOf<class UUserWidget> NewDayScreenClass;"
+            },
+            "EndDayScreenClass": {
+              "offset": 928,
+              "size": 8,
+              "declaration": "TSubclassOf<class UUserWidget> EndDayScreenClass;"
+            },
+            "ForgeModeClass": {
+              "offset": 936,
+              "size": 8,
+              "declaration": "TSubclassOf<class AForgeMode> ForgeModeClass;"
+            },
+            "CommissionWindowClass": {
+              "offset": 944,
+              "size": 8,
+              "declaration": "TSubclassOf<class UUWCommissionWindow> CommissionWindowClass;"
+            },
+            "VendorViewClass": {
+              "offset": 952,
+              "size": 8,
+              "declaration": "TSubclassOf<class UUWVendorView> VendorViewClass;"
+            },
+            "LocationTitleWidgetClass": {
+              "offset": 960,
+              "size": 8,
+              "declaration": "TSubclassOf<class UUWLocationTitle> LocationTitleWidgetClass;"
+            },
+            "LocationDialogueClass": {
+              "offset": 968,
+              "size": 8,
+              "declaration": "TSubclassOf<class AActiveDialogue> LocationDialogueClass;"
+            },
+            "DefaultDialogueClass": {
+              "offset": 976,
+              "size": 8,
+              "declaration": "TSubclassOf<class AActiveDialogue> DefaultDialogueClass;"
+            },
+            "CompendiumResultDialogueClass": {
+              "offset": 984,
+              "size": 8,
+              "declaration": "TSubclassOf<class ACompendiumResultDialogue> CompendiumResultDialogueClass;"
+            },
+            "FadeToBlackWidgetClass": {
+              "offset": 992,
+              "size": 8,
+              "declaration": "TSubclassOf<class UUserWidget> FadeToBlackWidgetClass;"
+            },
+            "CelebrationPanelClass": {
+              "offset": 1000,
+              "size": 8,
+              "declaration": "TSubclassOf<class UUWNotificationsPanel> CelebrationPanelClass;"
+            },
+            "NotificationsPanelClass": {
+              "offset": 1008,
+              "size": 8,
+              "declaration": "TSubclassOf<class UUWNotificationsPanel> NotificationsPanelClass;"
+            },
+            "MainHudDisplayClass": {
+              "offset": 1016,
+              "size": 8,
+              "declaration": "TSubclassOf<class UUserWidget> MainHudDisplayClass;"
+            },
+            "WatermarkWidgetClass": {
+              "offset": 1024,
+              "size": 8,
+              "declaration": "TSubclassOf<class UUserWidget> WatermarkWidgetClass;"
+            },
+            "FadeToBlackWidget": {
+              "offset": 1032,
+              "size": 8,
+              "declaration": "class UUserWidget* FadeToBlackWidget;"
+            },
+            "NotificationsPanel": {
+              "offset": 1040,
+              "size": 8,
+              "declaration": "class UUWNotificationsPanel* NotificationsPanel;"
+            },
+            "CelebrationPanel": {
+              "offset": 1048,
+              "size": 8,
+              "declaration": "class UUWNotificationsPanel* CelebrationPanel;"
+            },
+            "WatermarkWidget": {
+              "offset": 1056,
+              "size": 8,
+              "declaration": "class UUserWidget* WatermarkWidget;"
+            },
+            "TutorialWidgetClass": {
+              "offset": 1072,
+              "size": 8,
+              "declaration": "TSubclassOf<class UUserWidget> TutorialWidgetClass;"
+            },
+            "TutorialWidget": {
+              "offset": 1080,
+              "size": 8,
+              "declaration": "class UUserWidget* TutorialWidget;"
+            },
+            "MainHudDisplay": {
+              "offset": 1088,
+              "size": 8,
+              "declaration": "class UUserWidget* MainHudDisplay;"
+            },
+            "ForgeMode": {
+              "offset": 1096,
+              "size": 8,
+              "declaration": "class AForgeMode* ForgeMode;"
+            },
+            "ActiveLocationInstance": {
+              "offset": 1104,
+              "size": 8,
+              "declaration": "class ULevelStreamingDynamic* ActiveLocationInstance;"
+            },
+            "ActiveWorld": {
+              "offset": 1112,
+              "size": 40,
+              "declaration": "TSoftObjectPtr<class UWorld> ActiveWorld;"
+            },
+            "ActiveWorldDialogue": {
+              "offset": 1152,
+              "size": 8,
+              "declaration": "class UDataTable* ActiveWorldDialogue;"
+            },
+            "ActiveWorldDialogueClass": {
+              "offset": 1160,
+              "size": 8,
+              "declaration": "TSubclassOf<class AActiveDialogue> ActiveWorldDialogueClass;"
+            },
+            "ActiveWorldTitle": {
+              "offset": 1168,
+              "size": 16,
+              "declaration": "FText ActiveWorldTitle;"
+            },
+            "EnvironmentIdx": {
+              "offset": 1192,
+              "size": 4,
+              "declaration": "int32 EnvironmentIdx;"
+            },
+            "LightEnvironmentIdx": {
+              "offset": 1196,
+              "size": 4,
+              "declaration": "int32 LightEnvironmentIdx;"
+            },
+            "NamedAudioComponents": {
+              "offset": 1208,
+              "size": 80,
+              "declaration": "TMap<FName, UAudioComponent*> NamedAudioComponents;"
+            }
+          },
+          "functions": [
+            "bool HasTutorial();",
+            "bool IsGameFlowPaused();",
+            "class AForgeMode* GetForgeMode();",
+            "class UAudioComponent* CreateNamedSound2D(FName SoundName, class USoundBase* Sound, float VolumeMultiplier, float PitchMultiplier, class USoundConcurrency* ConcurrencySettings, bool bAutoDestroy);",
+            "class UAudioComponent* FindNamedSound2D(FName SoundName);",
+            "void CampaignModeQuicksave(FString Label);",
+            "void DemoGameOver();",
+            "void DisplayCelebrationWithContext(FName Event, int32 Amount, FName Context);",
+            "void DisplayNotification(FName Event, int32 Amount);",
+            "void DisplayNotificationWithContext(FName Event, int32 Amount, FName Context);",
+            "void EnterForgeMode(class UPiece* Piece);",
+            "void FadeFromBlack(float duration);",
+            "void FadeOutNamedSound2D(FName SoundName, float FadeDuration, EAudioFaderCurve FadeCurve);",
+            "void FadeToBlack(float duration);",
+            "void FadeToBlackDelegate();",
+            "void FadeToBlackDelegate();",
+            "void FinalizeCurrentDay();",
+            "void GameOver(const FText& Text);",
+            "void GoToFlowState(EGameFlowState TargetState);",
+            "void GoToHomeScreen();",
+            "void GoToLocation(FName Location);",
+            "void LeaveAnyMode();",
+            "void NextDayHomeScreen();",
+            "void OpenCompendium();",
+            "void PauseGameFlow();",
+            "void ResumeGameFlow();",
+            "void SetTutorialVisibility(bool bVisible);",
+            "void ShowCreativeModeHint(const FText& Text);",
+            "void ShowDemoGameOverScreen();",
+            "void ShowGameOverScreen(const FText& Text);",
+            "void ShowLocationTitle();",
+            "void StartActiveLocationDialogue();",
+            "void UnloadActiveLocation();"
+          ]
+        },
+        "ABladesongGameState": {
+          "fields": {
+            "Playtime": {
+              "offset": 780,
+              "size": 4,
+              "declaration": "float Playtime;"
+            },
+            "SavegamePatches": {
+              "offset": 784,
+              "size": 8,
+              "declaration": "class UDataTable* SavegamePatches;"
+            },
+            "LogSource": {
+              "offset": 792,
+              "size": 16,
+              "declaration": "FString LogSource;"
+            },
+            "GameplayLog": {
+              "offset": 808,
+              "size": 16,
+              "declaration": "TArray<FGameplayLogEntry> GameplayLog;"
+            },
+            "Transactions": {
+              "offset": 824,
+              "size": 16,
+              "declaration": "TArray<FTransaction> Transactions;"
+            },
+            "Constants": {
+              "offset": 840,
+              "size": 80,
+              "declaration": "TMap<FName, FGameProgress> Constants;"
+            },
+            "ScopedGameProgress": {
+              "offset": 920,
+              "size": 80,
+              "declaration": "TMap<FName, FGameProgress> ScopedGameProgress;"
+            },
+            "UnlockedJournalEntries": {
+              "offset": 1000,
+              "size": 80,
+              "declaration": "TMap<FName, FJournalEntry> UnlockedJournalEntries;"
+            },
+            "LearnedSwordPartBooks": {
+              "offset": 1080,
+              "size": 16,
+              "declaration": "TArray<USwordPartBook*> LearnedSwordPartBooks;"
+            },
+            "CraftableSwordParts": {
+              "offset": 1096,
+              "size": 80,
+              "declaration": "TSet<FName> CraftableSwordParts;"
+            },
+            "CraftableSwordMaterials": {
+              "offset": 1176,
+              "size": 80,
+              "declaration": "TSet<FName> CraftableSwordMaterials;"
+            },
+            "CraftablePigments": {
+              "offset": 1256,
+              "size": 80,
+              "declaration": "TSet<FName> CraftablePigments;"
+            },
+            "PieceInventory": {
+              "offset": 1336,
+              "size": 8,
+              "declaration": "class UObservableCollection* PieceInventory;"
+            },
+            "DemoPieceInventory": {
+              "offset": 1344,
+              "size": 8,
+              "declaration": "class UObservableCollection* DemoPieceInventory;"
+            },
+            "RecentStoryModeSwordsInventory": {
+              "offset": 1352,
+              "size": 8,
+              "declaration": "class UObservableCollection* RecentStoryModeSwordsInventory;"
+            },
+            "MaxRecentStoryModeSwordCount": {
+              "offset": 1360,
+              "size": 4,
+              "declaration": "int32 MaxRecentStoryModeSwordCount;"
+            },
+            "SwordPartInventory": {
+              "offset": 1368,
+              "size": 8,
+              "declaration": "class USwordPartInventory* SwordPartInventory;"
+            },
+            "ItemInventory": {
+              "offset": 1376,
+              "size": 8,
+              "declaration": "class UItemInventory* ItemInventory;"
+            },
+            "CommissionList": {
+              "offset": 1384,
+              "size": 8,
+              "declaration": "class UObservableCollection* CommissionList;"
+            },
+            "PendingCompendiumCommissionList": {
+              "offset": 1392,
+              "size": 8,
+              "declaration": "class UObservableCollection* PendingCompendiumCommissionList;"
+            },
+            "EventList": {
+              "offset": 1400,
+              "size": 8,
+              "declaration": "class UObservableCollection* EventList;"
+            },
+            "HiredCharacters": {
+              "offset": 1408,
+              "size": 8,
+              "declaration": "class UObservableCollection* HiredCharacters;"
+            },
+            "ActiveBuffs": {
+              "offset": 1416,
+              "size": 8,
+              "declaration": "class UObservableCollection* ActiveBuffs;"
+            },
+            "UnlockedVendorList": {
+              "offset": 1424,
+              "size": 8,
+              "declaration": "class UObservableCollection* UnlockedVendorList;"
+            },
+            "PresentVendorList": {
+              "offset": 1432,
+              "size": 8,
+              "declaration": "class UObservableCollection* PresentVendorList;"
+            },
+            "AppliedRoomDecoration": {
+              "offset": 1504,
+              "size": 80,
+              "declaration": "TMap<FName, UItemRoomDecoration*> AppliedRoomDecoration;"
+            },
+            "PlantInstances": {
+              "offset": 1584,
+              "size": 80,
+              "declaration": "TMap<int32, FPlantInstance> PlantInstances;"
+            }
+          },
+          "functions": [
+            "FPlantInstance GetPlantInstance(int32 Slot);",
+            "FText FormatTextWithVariables(const FText& InText);",
+            "FText FormatWithGender(const FText& InText);",
+            "bool ApplyWithErrorReport(FString Effect, FString& OutErrors);",
+            "bool CanUnlockSkill(const FSkillHandle& Skill);",
+            "bool Eval(FString Condition, bool bDefaultValue);",
+            "bool EvalWithErrorReport(FString Condition, FString& OutErrors, bool bDefaultValue);",
+            "bool IsFeatureEnabled(FName Feature);",
+            "bool IsPlantBedOccupied(int32 Slot);",
+            "bool IsPlantFullyGrown(int32 Slot);",
+            "bool IsSkillUnlocked(const FSkillHandle& Skill);",
+            "class UItemInventory* GetItemInventory();",
+            "class UItemRoomDecoration* GetAppliedRoomDecoration(FName Slot);",
+            "class UObservableCollection* GetActiveBuffs();",
+            "class UObservableCollection* GetCommissionList();",
+            "class UObservableCollection* GetHiredCharacters();",
+            "class UObservableCollection* GetPresentVendorList();",
+            "float FilterThroughSkills(FName Key, float BaseValue);",
+            "int32 Add(TEnumAsByte<EGameProgressKey> Key, int32 Value);",
+            "int32 AddByName(FName Key, int32 Value);",
+            "int32 AddCurrency(int32 Amount, FName Account, FName Context, bool bNotification);",
+            "int32 AddProgress(EGameProgressScope Scope, FName Key, int32 Value);",
+            "int32 Get(TEnumAsByte<EGameProgressKey> Key, bool Filter);",
+            "int32 GetByName(FName Key, bool Filter);",
+            "int32 GetDailyUpkeep();",
+            "int32 GetMaxAllowedReputationGain(FName Faction);",
+            "int32 GetMaxAllowedXpGain();",
+            "int32 GetNumCommission();",
+            "int32 GetNumDemoPieces();",
+            "int32 GetProgress(EGameProgressScope Scope, FName Key, bool Filter);",
+            "int32 IncrementDay();",
+            "int32 PayCurrency(int32 Amount, FName Account, FName Context, bool bAllowOverspend);",
+            "void AddBuff(FName BuffId, int32 Days);",
+            "void AddReputation(FName Faction, int32 Amount);",
+            "void AddXP(int32 Amount, FName Account, FName Context);",
+            "void Apply(FString Effect);",
+            "void Clear(TEnumAsByte<EGameProgressKey> Key);",
+            "void ClearByName(FName Key);",
+            "void ClearProgress(EGameProgressScope Scope, FName Key);",
+            "void ClearProgressScope(EGameProgressScope Scope);",
+            "void ConsumeTrigger(FName Key, const FConsumeTriggerOnTrigger& OnTrigger);",
+            "void DisplayLoadGameMessage(const FText& Text);",
+            "void ExportGameplayLog();",
+            "void FinalizeCurrentDay();",
+            "void GetActiveQuests(TArray<UQuest*>& ActiveQuests);",
+            "void GetFinishedQuests(TArray<UQuest*>& FinishedQuests);",
+            "void HarvestPlant(int32 Slot);",
+            "void OnItemAdded(FName ItemId, int32 Count);",
+            "void PlantSeed(int32 Slot, class UItemSeed* Seed);",
+            "void RemovePiece(class UPiece* Piece);",
+            "void RemoveReputation(FName Faction, int32 Amount);",
+            "void SaveGame();",
+            "void SaveRecentStoryModeSwords();",
+            "void Set(TEnumAsByte<EGameProgressKey> Key, int32 Value);",
+            "void SetByName(FName Key, int32 Value);",
+            "void SetProgress(EGameProgressScope Scope, FName Key, int32 Value);",
+            "void UnlockSkill(const FSkillHandle& Skill, bool bPaySkillPoints);"
+          ]
+        },
+        "UUWForgeMode": {
+          "fields": {
+            "ForgeMode": {
+              "offset": 808,
+              "size": 8,
+              "declaration": "class AForgeMode* ForgeMode;"
+            },
+            "ForgeModeFrontend": {
+              "offset": 816,
+              "size": 8,
+              "declaration": "class AForgeModeFrontend* ForgeModeFrontend;"
+            },
+            "VisibilityParent": {
+              "offset": 824,
+              "size": 8,
+              "declaration": "class UWidget* VisibilityParent;"
+            },
+            "AbilitiesParent": {
+              "offset": 832,
+              "size": 8,
+              "declaration": "class UWidget* AbilitiesParent;"
+            },
+            "AbilityButtons": {
+              "offset": 840,
+              "size": 8,
+              "declaration": "class UWidget* AbilityButtons;"
+            },
+            "AbilityCommitButton": {
+              "offset": 848,
+              "size": 8,
+              "declaration": "class UWidget* AbilityCommitButton;"
+            },
+            "AbilityRevertButton": {
+              "offset": 856,
+              "size": 8,
+              "declaration": "class UWidget* AbilityRevertButton;"
+            },
+            "AbilityDeleteButton": {
+              "offset": 864,
+              "size": 8,
+              "declaration": "class UWidget* AbilityDeleteButton;"
+            },
+            "SwordmakingStageButtonClass": {
+              "offset": 872,
+              "size": 8,
+              "declaration": "TSubclassOf<class UUWSwordmakingStageButton> SwordmakingStageButtonClass;"
+            },
+            "SwordmakingStageButtonContainer": {
+              "offset": 880,
+              "size": 8,
+              "declaration": "class UPanelWidget* SwordmakingStageButtonContainer;"
+            },
+            "SwordmakingAbilityHeadlineClass": {
+              "offset": 888,
+              "size": 8,
+              "declaration": "TSubclassOf<class UUWBladesongText> SwordmakingAbilityHeadlineClass;"
+            },
+            "SwordmakingAbilityButtonClass": {
+              "offset": 896,
+              "size": 8,
+              "declaration": "TSubclassOf<class UUWSwordmakingAbilityButton> SwordmakingAbilityButtonClass;"
+            },
+            "SwordmakingAbilityButtonContainer": {
+              "offset": 904,
+              "size": 8,
+              "declaration": "class UPanelWidget* SwordmakingAbilityButtonContainer;"
+            },
+            "SwordPartCatalogueParent": {
+              "offset": 912,
+              "size": 8,
+              "declaration": "class UWidget* SwordPartCatalogueParent;"
+            },
+            "AppliedAbilityButtonClass": {
+              "offset": 920,
+              "size": 8,
+              "declaration": "TSubclassOf<class UUWAppliedAbilityButton> AppliedAbilityButtonClass;"
+            },
+            "AppliedAbilityButtonContainer": {
+              "offset": 928,
+              "size": 8,
+              "declaration": "class UPanelWidget* AppliedAbilityButtonContainer;"
+            },
+            "CommitButton": {
+              "offset": 936,
+              "size": 8,
+              "declaration": "class UCommonButtonBase* CommitButton;"
+            },
+            "CommitErrors": {
+              "offset": 944,
+              "size": 16,
+              "declaration": "TArray<FText> CommitErrors;"
+            },
+            "SellButton": {
+              "offset": 960,
+              "size": 8,
+              "declaration": "class UCommonButtonBase* SellButton;"
+            },
+            "SellText": {
+              "offset": 968,
+              "size": 8,
+              "declaration": "class URichTextBlock* SellText;"
+            },
+            "BladeSideText": {
+              "offset": 976,
+              "size": 8,
+              "declaration": "class UTextBlock* BladeSideText;"
+            },
+            "SwordPartTooltipParent": {
+              "offset": 984,
+              "size": 8,
+              "declaration": "class UWidget* SwordPartTooltipParent;"
+            },
+            "SwordPartTooltip": {
+              "offset": 992,
+              "size": 8,
+              "declaration": "class UUWSwordPartTooltip* SwordPartTooltip;"
+            },
+            "SwordPartTooltipSecondary": {
+              "offset": 1000,
+              "size": 8,
+              "declaration": "class UUWSwordPartTooltip* SwordPartTooltipSecondary;"
+            },
+            "SwordPartTooltipSecondaryAdd": {
+              "offset": 1008,
+              "size": 8,
+              "declaration": "class UWidget* SwordPartTooltipSecondaryAdd;"
+            },
+            "CraftAllButton": {
+              "offset": 1016,
+              "size": 8,
+              "declaration": "class UWidget* CraftAllButton;"
+            },
+            "GameplayHintText": {
+              "offset": 1024,
+              "size": 8,
+              "declaration": "class URichTextBlock* GameplayHintText;"
+            },
+            "GameplayValuesPanel": {
+              "offset": 1032,
+              "size": 8,
+              "declaration": "class UUWGameplayValuesPanel* GameplayValuesPanel;"
+            },
+            "ResourcePanel": {
+              "offset": 1040,
+              "size": 8,
+              "declaration": "class UUWResourcePanel* ResourcePanel;"
+            },
+            "BladeInteractionParent": {
+              "offset": 1048,
+              "size": 8,
+              "declaration": "class UPanelWidget* BladeInteractionParent;"
+            },
+            "CrossSectionDetailsPanel": {
+              "offset": 1056,
+              "size": 8,
+              "declaration": "class UUWCrossSectionDetailsPanel* CrossSectionDetailsPanel;"
+            },
+            "MaterialPolishSlider": {
+              "offset": 1064,
+              "size": 8,
+              "declaration": "class USlider* MaterialPolishSlider;"
+            }
+          },
+          "functions": [
+            "FText GetCommitErrorText();",
+            "FText GetPieceName();",
+            "bool HasCommitErrors();",
+            "bool IsAbilitiesPanelOpen();",
+            "bool SetSwordPartRelativeToCurrent(int32 Delta);",
+            "bool TryCraftAllSwordParts();",
+            "void AddInventory(class USwordPartInventory* Inventory, bool bRebuild);",
+            "void EnsureCorrectNumAppliedAbilities();",
+            "void ForceSwordPartCatalogueRebuild();",
+            "void GoToSwordPartCatalogueHome();",
+            "void Init(class AForgeMode* InForgeMode, class AForgeModeFrontend* InForgeModeFrontend);",
+            "void InitImpl(class AForgeMode* InForgeMode, class AForgeModeFrontend* InForgeModeFrontend);",
+            "void InitiatePieceUpload();",
+            "void MaterialPolishSliderChanged();",
+            "void OnPieceUploadFailed(FString Message);",
+            "void OnPieceUploadSuccessful(FString Message);",
+            "void OnSwordmakingAbilityAdded();",
+            "void PieceNameChanged(FText Name);",
+            "void PostInit();",
+            "void SetSwordmakingStageTitle(const FText& Title);",
+            "void SwordRatingChanged(const FText& DisplayName, int32 Delta, int32 Offset);"
+          ]
+        },
+        "UUWCreativeMode": {
+          "fields": {
+            "PieceItemsCollection": {
+              "offset": 808,
+              "size": 8,
+              "declaration": "class UItemsControl* PieceItemsCollection;"
+            },
+            "DemoPieceItemsCollection": {
+              "offset": 816,
+              "size": 8,
+              "declaration": "class UItemsControl* DemoPieceItemsCollection;"
+            },
+            "RecentStoryModeSwordsItemsCollection": {
+              "offset": 824,
+              "size": 8,
+              "declaration": "class UItemsControl* RecentStoryModeSwordsItemsCollection;"
+            }
+          },
+          "functions": [
+            "void DownloadPiece(FString Code);",
+            "void OnPieceDownloadFailed();"
+          ]
+        },
+        "UUWPieceInventory": {
+          "fields": {
+            "Filter": {
+              "offset": 960,
+              "size": 16,
+              "declaration": "TArray<FString> Filter;"
+            }
+          },
+          "functions": [
+            "void SetFilter(FString InFilter);"
+          ]
+        },
+        "UUWPieceInventoryEntry": {
+          "fields": {
+            "BoundPiece": {
+              "offset": 808,
+              "size": 8,
+              "declaration": "class UPiece* BoundPiece;"
+            },
+            "NameText": {
+              "offset": 816,
+              "size": 8,
+              "declaration": "class URichTextBlock* NameText;"
+            },
+            "CustomerNameText": {
+              "offset": 824,
+              "size": 8,
+              "declaration": "class URichTextBlock* CustomerNameText;"
+            },
+            "Image": {
+              "offset": 832,
+              "size": 8,
+              "declaration": "class UImage* Image;"
+            },
+            "bDisableOnUnknownVersion": {
+              "offset": 840,
+              "size": 1,
+              "declaration": "bool bDisableOnUnknownVersion;"
+            }
+          },
+          "functions": [
+            "void CreateBoundPieceCopy();"
+          ]
+        },
+        "ASwordPartActor": {
+          "fields": {
+            "SwordPartDataHandle": {
+              "offset": 720,
+              "size": 16,
+              "declaration": "FDataTableRowHandle SwordPartDataHandle;"
+            },
+            "SwordMaterialDataHandle": {
+              "offset": 736,
+              "size": 16,
+              "declaration": "FDataTableRowHandle SwordMaterialDataHandle;"
+            },
+            "bPending": {
+              "offset": 752,
+              "size": 1,
+              "declaration": "bool bPending;"
+            },
+            "Scale": {
+              "offset": 756,
+              "size": 4,
+              "declaration": "float Scale;"
+            },
+            "Rotation": {
+              "offset": 760,
+              "size": 4,
+              "declaration": "int32 Rotation;"
+            },
+            "Sink": {
+              "offset": 764,
+              "size": 4,
+              "declaration": "float Sink;"
+            },
+            "Deflection": {
+              "offset": 768,
+              "size": 32,
+              "declaration": "FQuat Deflection;"
+            },
+            "bIsInFlippedSlot": {
+              "offset": 800,
+              "size": 1,
+              "declaration": "bool bIsInFlippedSlot;"
+            },
+            "bManualFlip": {
+              "offset": 801,
+              "size": 1,
+              "declaration": "bool bManualFlip;"
+            },
+            "InventorySwordPart": {
+              "offset": 808,
+              "size": 8,
+              "declaration": "class UInventorySwordPart* InventorySwordPart;"
+            },
+            "SlotChildParts": {
+              "offset": 816,
+              "size": 80,
+              "declaration": "TMap<int8, ASwordPartActor*> SlotChildParts;"
+            },
+            "FreeChildParts": {
+              "offset": 896,
+              "size": 80,
+              "declaration": "TMap<ASwordPartActor*, FTransform> FreeChildParts;"
+            }
+          },
+          "functions": [
+            "bool DissolveFromParent();"
+          ]
+        },
+        "ASwordActorBase": {
+          "fields": {
+            "SwordMaterialName": {
+              "offset": 688,
+              "size": 8,
+              "declaration": "FName SwordMaterialName;"
+            },
+            "SwordMaterialHandle": {
+              "offset": 696,
+              "size": 12,
+              "declaration": "FMaterialHandle SwordMaterialHandle;"
+            },
+            "Polish": {
+              "offset": 708,
+              "size": 4,
+              "declaration": "float Polish;"
+            }
+          },
+          "functions": []
+        },
+        "UObservableCollection": {
+          "fields": {
+            "Items": {
+              "offset": 136,
+              "size": 16,
+              "declaration": "TArray<UObject*> Items;"
+            }
+          },
+          "functions": [
+            "TArray<UObject*> GetItems();",
+            "int32 InsertObject(class UObject* GetItem, int32 Index);",
+            "int32 Num();",
+            "void AddObject(class UObject* GetItem);",
+            "void RemoveObject(class UObject* GetItem);",
+            "void RemoveObjectAt(int32 Index);"
+          ]
+        },
+        "ABladeInteractionComponentBase": {
+          "fields": {
+            "ForgeMode": {
+              "offset": 696,
+              "size": 8,
+              "declaration": "class AForgeMode* ForgeMode;"
+            },
+            "ForgeModeFrontend": {
+              "offset": 704,
+              "size": 8,
+              "declaration": "class AForgeModeFrontend* ForgeModeFrontend;"
+            },
+            "AudioConfiguration": {
+              "offset": 712,
+              "size": 8,
+              "declaration": "class UForgeModeAudioConfiguration* AudioConfiguration;"
+            },
+            "InteractableRangeX": {
+              "offset": 720,
+              "size": 8,
+              "declaration": "class AInteractableElement* InteractableRangeX;"
+            },
+            "InteractableRangeY": {
+              "offset": 728,
+              "size": 8,
+              "declaration": "class AInteractableElement* InteractableRangeY;"
+            },
+            "InteractableBlendX": {
+              "offset": 736,
+              "size": 8,
+              "declaration": "class AInteractableElement* InteractableBlendX;"
+            },
+            "InteractableBlendY": {
+              "offset": 744,
+              "size": 8,
+              "declaration": "class AInteractableElement* InteractableBlendY;"
+            },
+            "IntensityColor": {
+              "offset": 752,
+              "size": 4,
+              "declaration": "FColor IntensityColor;"
+            },
+            "InteractableElementRangeClass": {
+              "offset": 760,
+              "size": 8,
+              "declaration": "TSubclassOf<class AInteractableElement> InteractableElementRangeClass;"
+            },
+            "InteractableElementBlendClass": {
+              "offset": 768,
+              "size": 8,
+              "declaration": "TSubclassOf<class AInteractableElement> InteractableElementBlendClass;"
+            }
+          },
+          "functions": []
+        },
+        "ABladeInteractionComponent": {
+          "fields": {
+            "Interactables": {
+              "offset": 776,
+              "size": 16,
+              "declaration": "TArray<AInteractableElement*> Interactables;"
+            },
+            "InteractableElementDefaultClass": {
+              "offset": 792,
+              "size": 8,
+              "declaration": "TSubclassOf<class AInteractableElement> InteractableElementDefaultClass;"
+            },
+            "NSFlyingSparks": {
+              "offset": 800,
+              "size": 8,
+              "declaration": "class UNiagaraSystem* NSFlyingSparks;"
+            },
+            "RegularThickness": {
+              "offset": 808,
+              "size": 4,
+              "declaration": "float RegularThickness;"
+            },
+            "HighlightThickness": {
+              "offset": 812,
+              "size": 4,
+              "declaration": "float HighlightThickness;"
+            },
+            "ExtraControlThicknessFactor": {
+              "offset": 816,
+              "size": 4,
+              "declaration": "float ExtraControlThicknessFactor;"
+            },
+            "BlendHandleBracketWidth": {
+              "offset": 820,
+              "size": 4,
+              "declaration": "float BlendHandleBracketWidth;"
+            },
+            "bDebugRenderCurvedBladeSpine": {
+              "offset": 824,
+              "size": 1,
+              "declaration": "bool bDebugRenderCurvedBladeSpine;"
+            },
+            "IntensityLineRenderer": {
+              "offset": 832,
+              "size": 8,
+              "declaration": "class ALineRenderer* IntensityLineRenderer;"
+            },
+            "ExtraControlLineRenderers": {
+              "offset": 840,
+              "size": 32,
+              "declaration": "class ALineRenderer* ExtraControlLineRenderers;"
+            },
+            "DragLineRenderer": {
+              "offset": 872,
+              "size": 8,
+              "declaration": "class ALineRenderer* DragLineRenderer;"
+            },
+            "InteractableLineClass": {
+              "offset": 880,
+              "size": 8,
+              "declaration": "TSubclassOf<class ALineRenderer> InteractableLineClass;"
+            }
+          },
+          "functions": []
+        }
+      }
+    }
+  }
+}

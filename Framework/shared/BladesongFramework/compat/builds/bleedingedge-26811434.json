@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "bleedingedge-26811434",
+  "branch": "bleedingedge",
+  "buildid": "26811434",
+  "sha256": "10a1e8198a781b50756ff010d03fcec941439ee465da2c3730f78a34edb67963",
+  "status": "Bleeding Edge 26811434: exact-build native guards, Forge initialization, blank reconstruction, tang generation and direct placement startup exercised locally. External imports and uploads require live testing.",
+  "overrides": {},
+  "legacy_pcl_native_verified": false,
+  "native_helpers": {
+    "pcl_held_upload_151725b.dll": {
+      "verified": true,
+      "path": "native/26811434/pcl_held_upload_151725b.dll"
+    },
+    "pcl_blade_library_151761.dll": {
+      "verified": true,
+      "path": "native/26811434/pcl_blade_library_151761.dll"
+    },
+    "pcl_anchor_catalogue_patch_15170.dll": {
+      "verified": true,
+      "path": "native/26811434/pcl_anchor_catalogue_patch_15170.dll"
+    },
+    "pcl_anchor_socket_151741.dll": {
+      "verified": true,
+      "path": "native/26811434/pcl_anchor_socket_151741.dll"
+    },
+    "pcl_anchor_reload_151756.dll": {
+      "verified": true,
+      "path": "native/26811434/pcl_anchor_reload_151756.dll"
+    },
+    "pcl_download_capture_151762.dll": {
+      "path": "native/26811434/pcl_download_capture_151762.dll",
+      "verified": true
+    },
+    "pcl_local_cache_151733.dll": {
+      "verified": true,
+      "path": "native/26811434/pcl_local_cache_151733.dll"
+    },
+    "forge_scene.dll": {
+      "verified": true,
+      "path": "native/26811434/forge_scene.dll",
+      "probe": true
+    }
+  },
+  "mod_data": {
+    "PreconstructionLibraryProbe": {
+      "direct_anchor": true
+    }
+  }
+}

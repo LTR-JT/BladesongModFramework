@@ -599,7 +599,8 @@
           }
         }
       },
-      "layout_evidence": "UE4SS generated Bladesong.hpp declarations for Steam build 25431485; does not validate native behavior"
+      "layout_evidence": "UE4SS generated Bladesong.hpp declarations for Steam build 25431485; does not validate native behavior",
+      "direct_anchor": false
     }
   }
 }

@@ -490,5 +490,75 @@
     "builds": "Backend is selected centrally; no branch-specific code belongs in the consuming mod.",
     "example": "local ok, reason = Framework.SynchronizeSword()",
     "limitations": "Legacy raw-object APIs are preserved; transient Unreal objects require validity checks. The new services have simulated regression coverage, not blanket live gameplay certification."
+  },
+  {
+    "name": "CheckGameCompatibility",
+    "parameters": [
+      "mod_id",
+      "profiles"
+    ],
+    "parameter_types": {
+      "mod_id": "string",
+      "profiles": "table|nil"
+    },
+    "returns": "boolean, string|nil",
+    "description": "Check exact executable compatibility before starting a dependent mod; record a disabled reason for the shared main-menu notice. Optional profile IDs restrict mods with their own native adapter.",
+    "errors": "Returns false and a reason while identifying or on mismatch. Invalid arguments raise validation errors.",
+    "since": "1.0.0 additive preview",
+    "builds": "Requires a selected exact-hash profile, consistent Steam branch/build evidence, and optional mod adapter profile.",
+    "example": "local ok, reason = Framework.CheckGameCompatibility('ExampleMod')",
+    "limitations": "Call after Ready and before hooks, native loading, networking or game/save changes. Cannot stop unrelated UE4SS mods that bypass the framework."
+  },
+  {
+    "name": "GetGameService",
+    "parameters": [
+      "name"
+    ],
+    "parameter_types": {
+      "name": "string"
+    },
+    "returns": "table|function|nil, string|nil",
+    "description": "Acquire a stable framework-owned game adapter. forge.tools supplies native scene operations; forge.presence supplies camera presence integration.",
+    "errors": "Returns nil and a reason for unknown/unverified builds, unavailable adapters or failed native probes.",
+    "since": "1.0.0 additive preview",
+    "builds": "Framework packs own executable paths, probes and export adaptation.",
+    "example": "local tools, why = Framework.GetGameService('forge.tools')",
+    "limitations": "Transient game references still require validity checks; acquire after Ready."
+  },
+  {
+    "name": "HookGameEvent",
+    "parameters": [
+      "event",
+      "pre",
+      "post"
+    ],
+    "parameter_types": {
+      "event": "string",
+      "pre": "function|nil",
+      "post": "function|nil"
+    },
+    "returns": "boolean|nil, table|string",
+    "description": "Register phased callbacks through a framework event alias, with per-build path and argument adaptation.",
+    "errors": "Returns nil and a reason on incompatible builds or missing hooks.",
+    "since": "1.0.0 additive preview",
+    "builds": "Framework compatibility packs can remap event paths and translate callback arguments without modifying consumers.",
+    "example": "Framework.HookGameEvent('forge_serialize', before, after)",
+    "limitations": "Callbacks run on the game thread and must preserve serializer pre/post pairing."
+  },
+  {
+    "name": "StartIntegration",
+    "parameters": [
+      "name"
+    ],
+    "parameter_types": {
+      "name": "string"
+    },
+    "returns": "boolean|nil, string|nil",
+    "description": "Start a framework-owned optional game integration in the owning mod Lua state. The stable mod entrypoint does not contain game build logic.",
+    "errors": "Returns nil and a reason on incompatibility or initialization failure; wrong owning mod raises an error.",
+    "since": "1.0.0 additive preview",
+    "builds": "All engine-facing implementation, aliases and native selection are maintained in the framework.",
+    "example": "Framework.StartIntegration('forge.expanded')",
+    "limitations": "Call after Ready and BindMod. Domain assets, configuration, data and protocol models remain owned by their mod."
   }
 ]

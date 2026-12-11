@@ -1,6 +1,11 @@
 -- Framework-owned JSON patch packs are selected by executable hash, never branch alone.
 local root,J=...
 local index={
+ ['309b3f1c0406e524425c8fdf72a0e71599de09c08c74843225c2e2d311a68acf']='bleedingedge-27260555.json',
+ ['8f722530c950e464fee2a49ef17de9073ddc4caac06935d07a7ff783e0614c9e']='bleedingedge-26977097.json',
+ ['7e8639a455a57678d8aef90dc72d4b8be2caedf86911f2a3a1e2b1dfe0c2663d']='bleedingedge-26945672.json',
+ ['cb6a1687dd2c7c9c5ec8065baf7094f72b098200601f2348816975f384804eb7']='bleedingedge-26892804.json',
+ ['10a1e8198a781b50756ff010d03fcec941439ee465da2c3730f78a34edb67963']='bleedingedge-26811434.json',
  ['a5a26d2fbce13ffe87c9ca5cdcc8359c13d517433ad54ef636a54af75ec52aef']='bleedingedge-26590439.json',
  ['a64202ae9a2f62d4e50e53f4b3f5a9df525dfcd0f1d1230531ed600c434268d0']='main-26433453.json',
  ['0928484ccb4accf4a4bf7fa51e438a70ba92b08556d502631cfb3f8c9fa86985']='main-26400894-anchor-test.json',
@@ -19,6 +24,9 @@ function P.select(identity)
  assert(patch.branch=='main'or patch.branch=='bleedingedge','Invalid patch branch')
  if identity.branch~='unknown'and identity.branch~=nil and identity.branch~=patch.branch then
   return {schema_version=1,id='unknown',branch=identity.branch,status='Executable and branch evidence disagree',overrides={},native_helpers={}}
+ end
+ if identity.buildid and patch.buildid and tostring(identity.buildid)~=tostring(patch.buildid)then
+  return {schema_version=1,id='unknown',branch=identity.branch,status='Executable and Steam build evidence disagree',overrides={},native_helpers={}}
  end
  for category,values in pairs(patch.overrides or {})do
   assert(({objects=true,classes=true,functions=true,events=true,capabilities=true,properties=true})[category],'Invalid mapping category')

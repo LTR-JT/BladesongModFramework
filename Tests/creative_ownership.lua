@@ -3,6 +3,9 @@ local shared=root..'/Framework/shared/BladesongFramework/'
 function RegisterHook()end
 local mods,visits={},{count=0}
 local F={}
+local broker={epoch='test'}
+function F._get(k)return broker[k]end
+function F._set(k,v)broker[k]=v end
 function F._valid(o)return type(o)=='table'end
 function F.IsReady()return true end
 function F.GetRegisteredMods()return mods end
@@ -12,13 +15,14 @@ local names={};for _,tab in ipairs(host.environment.PCL_FOLDER_TABS.list())do na
 assert(names.creative and names.story and not names.preconstruction)
 host.environment.pcl151762_monitor_home=function()visits.count=visits.count+1 end
 host.Tick();assert(visits.count==1)
-mods={{id='PreconstructionLibraryProbe',enabled=true}};host.Tick();assert(visits.count==1)
-mods={{id='PreconstructionLibraryProbe',enabled=false}};host.Tick();assert(visits.count==2)
+mods={{id='PreconstructionLibraryProbe',enabled=true}};host.Tick();assert(visits.count==2,'A failed provider must leave the framework fallback menu available')
+broker.creative_provider_epoch='test';host.Tick();assert(visits.count==2)
+mods={{id='PreconstructionLibraryProbe',enabled=false}};host.Tick();assert(visits.count==3)
 local provider=setmetatable({pcl151112_script_dir=function()return 'not-an-installed-mod/'end},{__index=_G})
 local addon=assert(loadfile(shared..'ui/creative_host.lua'))(F,shared,provider,{provider=true,is_valid=F._valid,log=function()end})
 names={};for _,tab in ipairs(addon.environment.PCL_FOLDER_TABS.list())do names[tab.id]=true end
 assert(names.creative and names.story and names.preconstruction)
-local p=root..'/../PreconstructionLibrary/Source/PreconstructionLibraryProbe/Scripts/pcl_runtime.lua'
+local p=shared..'integrations/preconstruction_library.lua'
 local file=io.open(p,'rb')
 if file then
  local source=file:read('*a');file:close()
@@ -48,3 +52,18 @@ assert(host.environment.pcl15171_widget_by_name(container,'PCL_EntryRoot')==root
 assert(container.WidgetTree.RootWidget==root_widget)
 StaticFindObject,FindAllOf,StaticConstructObject=previous_find,previous_all,previous_construct
 print('PASS: framework-only Creative uses stock widget root without cooked PCL assets')
+
+-- Unidentified builds must not register reflected UI hooks or enumerate widgets.
+do
+ local callback,hook_count,scans=nil,0,0
+ local old_hook,old_all=RegisterHook,FindAllOf
+ RegisterHook=function()hook_count=hook_count+1 end
+ FindAllOf=function()scans=scans+1;return {}end
+ local waiting={IsReady=function()return false end,GetCompatibilityProfile=function()return 'unknown'end,CheckGameCompatibility=function()return false,'Game version mismatch'end,Ready=function(fn)callback=fn end}
+ local proxy=assert(loadfile(shared..'ui/creative_host.lua'))(waiting,shared)
+ proxy.Tick();assert(hook_count==0 and scans==0 and callback)
+ waiting.IsReady=function()return true end;callback();proxy.Tick()
+ assert(hook_count==0 and scans==0,'Unknown build initialized unsafe UI')
+ RegisterHook,FindAllOf=old_hook,old_all
+end
+print('PASS: unknown executable leaves Creative hooks and widget scans inactive')

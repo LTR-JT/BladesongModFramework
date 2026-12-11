@@ -395,6 +395,7 @@ local function safe(callback)
 end
 
 function controls.Tick()
+    if (framework.IsReady and not framework.IsReady()) or (framework.GetCompatibilityProfile and framework.GetCompatibilityProfile()=='unknown')then return end
     local hidden = framework.GetSettings(modId).hide_tang == true
     safe(function() hidden = refreshOptions(hidden) end)
     safe(function() refreshForge(hidden) end)

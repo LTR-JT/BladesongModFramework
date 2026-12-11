@@ -35,6 +35,16 @@
     "pcl_local_cache_151733.dll": {
       "verified": true,
       "path": "native/26433453/pcl_local_cache_151733.dll"
+    },
+    "forge_scene.dll": {
+      "verified": true,
+      "path": "native/26433453/forge_scene.dll",
+      "probe": false
+    }
+  },
+  "mod_data": {
+    "PreconstructionLibraryProbe": {
+      "direct_anchor": true
     }
   }
 }

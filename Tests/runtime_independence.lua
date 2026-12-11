@@ -9,6 +9,9 @@ function F._set(k,v)state[k]=v end
 function F.BindMod(id)assert(id=='BladesongModFramework')end
 function F._applyCompatibility()return{id='fixture',status='verified'}end
 function F.Poll()end
+function F.Ready(callback)callback()end
+local compatible=true
+function F.CheckGameCompatibility()return compatible end
 function F.GetSettings(id)assert(id=='BladesongModFramework');return{}end
 function F._valid(object)return type(object)=="table" end
 local native_load=loadfile
@@ -20,6 +23,7 @@ function env.loadfile(path,...)
   callback({identity={sha256='fixture',branch='unknown'},status='complete'})
  end,Poll=function()end}end end
  if path:match('creative_host.lua$')then return function()return{Tick=function()end}end end
+ if path:match('version_notice.lua$')then return function()return{Tick=function()end}end end
  if path:match('forge_controls.lua$')then return native_load(path,'t',env)end
  return native_load(path,...)
 end
@@ -30,6 +34,9 @@ function env.FindFirstOf()return nil end
 assert(native_load(repo..'/Framework/BladesongModFramework/Scripts/main.lua','t',env))()
 assert(env.BMF_MANAGER==nil and env.forge_hook_registered and state.status:find('"ready":true',1,true))
 env.tick();assert(operations[1]=='identify'and operations[2]=='settings')
+compatible=false;env.BMF_RUNTIME_STARTED=false;env.forge_hook_registered=false
+assert(native_load(repo..'/Framework/BladesongModFramework/Scripts/main.lua','t',env))()
+assert(not env.forge_hook_registered,'Unknown game build must not register Forge control hooks')
 local manifest=io.open(repo..'/../PreconstructionLibrary/mod.json','rb');if manifest then local m=F._json.decode(manifest:read('*a'));manifest:close();assert(m.dependencies.BladesongModFramework and not m.dependencies.BladesongModManager)end
 print('PASS: mocked framework lifecycle and PCL metadata require no manager; no network or deployment operation in runtime startup')
 

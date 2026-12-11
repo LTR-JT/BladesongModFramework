@@ -1,15 +1,39 @@
 local root=assert(...,'Framework module root required')
+-- Collapse traversal before opening any module. Repeated integration bootstraps
+-- otherwise exceed Windows' legacy path limit even when the resolved path is short.
+local function compact_path(path)
+ if not path:find('[\\/]%.%.[\\/]')and not path:find('[\\/]%.[\\/]')then return path end
+ local value=path:gsub('\\','/');local trailing=value:sub(-1)=='/'
+ local prefix,rest=value:match('^(%a:/)(.*)$')
+ local protected=0
+ if not prefix then
+  if value:sub(1,2)=='//'then prefix='//';rest=value:sub(3);protected=2
+  elseif value:sub(1,1)=='/'then prefix='/';rest=value:sub(2)
+  else prefix='';rest=value end
+ end
+ local parts={}
+ for part in rest:gmatch('[^/]+')do
+  if part=='..'then
+   if #parts>protected and parts[#parts]~='..'then table.remove(parts)
+   elseif prefix==''then parts[#parts+1]=part end
+  elseif part~='.'then parts[#parts+1]=part end
+ end
+ return prefix..table.concat(parts,'/')..(trailing and '/'or '')
+end
+root=compact_path(root)
 local J=assert(loadfile(root..'json.lua'))();local V=assert(loadfile(root..'semver.lua'))()
 local map=assert(loadfile(root..'compat/shared.lua'))()
 local patches=assert(loadfile(root..'compat/patches.lua'))(root,J)
-local F={VERSION='0.1.17',API_VERSION='1.0.0',MANIFEST_VERSION=1,root=root,callbacks={},errors={}}
+local gate=assert(loadfile(root..'compat/gate.lua'))()
+local F={VERSION='0.1.33',API_VERSION='1.0.0',MANIFEST_VERSION=1,root=root,callbacks={},errors={}}
 local function valid(o)local ok,v=pcall(function()return o and o:IsValid()end);return ok and v end
 local function get(k)if not ModRef then return nil end;return ModRef:GetSharedVariable('BMF1:'..k)end
 local function set(k,v)assert(ModRef,'UE4SS ModRef unavailable');ModRef:SetSharedVariable('BMF1:'..k,v)end
 local function snapshot()local s=get('status');if not s then return {}end;local ok,v=pcall(J.decode,s);return ok and v or {}end
 local profile_key,profile
+local game_services
 local function refresh_profile()
- local identity=snapshot();local key=tostring(identity.sha256 or '')..':'..tostring(identity.branch or '')
+ local identity=snapshot();local key=tostring(identity.sha256 or '')..':'..tostring(identity.branch or '')..':'..tostring(identity.buildid or '')
  if profile_key~=key then
   profile_key=key
   local ok,result=pcall(patches.select,identity)
@@ -24,6 +48,17 @@ local function refresh_profile()
  return profile
 end
 F._applyCompatibility=refresh_profile
+function F.CheckGameCompatibility(mod_id,profiles)
+ assert(type(mod_id)=='string'and mod_id:match('^[%w_%-]+$'),'Invalid mod id')
+ assert(profiles==nil or type(profiles)=='table','Profile list required')
+ local allowed,reason,state=gate.check(snapshot(),refresh_profile(),profiles)
+ if allowed then
+  local available,why=game_services.check(mod_id)
+  if not available then allowed=false;reason='Game version mismatch: '..tostring(why);state='version-mismatch'end
+ end
+ set('compatibility:'..mod_id,J.encode({allowed=allowed,reason=reason,state=state,epoch=get('epoch')}))
+ return allowed,reason
+end
 function F.GetCompatibilityData(mod_id)
  local patch=refresh_profile()
  if mod_id~=nil then
@@ -164,6 +199,14 @@ function F.GetRegisteredMods()
    for _,cap in ipairs(m.capabilities or {})do if not F.HasCapability(cap)then m.failures[#m.failures+1]='Capability '..cap end end
    if m.raw_integration then local supported=false;for _,hash in ipairs(m.raw_integration.game_builds or {})do if hash==snapshot().sha256 then supported=true end end;if not supported then m.failures[#m.failures+1]='Raw integration needs a verified replacement for this executable'end end
    if #m.failures>0 then m.status='limited' end
+   local status_ok,runtime=pcall(J.decode,get('compatibility:'..id)or '')
+   if status_ok and runtime.epoch==get('epoch')then
+    m.runtime_compatibility=runtime
+    if not runtime.allowed then
+     m.status=runtime.state=='identifying'and 'waiting'or 'disabled'
+     m.failures[#m.failures+1]=runtime.reason
+    end
+   end
    m.compatibility={state=(m.integration=='ordinary'and 'raw-interfaces-unknown'or(m.integration=='invalid-manifest'and 'invalid-manifest'or(#m.failures>0 and 'requires-framework-work'or 'framework-ready'))),behavior_verified=false}
    out[#out+1]=m
   end
@@ -208,6 +251,7 @@ end
 
 
 function F.Subscribe(event,callback)
+ -- Legacy subscription semantics are retained; phased mod hooks use HookGameEvent.
  assert(type(callback)=='function','Event callback required');F.hooks=F.hooks or {}
  if F.hooks[event]then return true end
  refresh_profile();local path=map.events[event];if not path then return nil,'unknown event alias'end
@@ -219,6 +263,49 @@ function F.Subscribe(event,callback)
  end)
  if not installed then return nil,tostring(a)end
  F.hooks[event]={path=path,pre=a,post=b};return true
+end
+game_services=assert(loadfile(root..'internal/game_services.lua'))(root,F)
+function F.GetGameService(name)
+ assert(type(name)=='string','Game service name required')
+ local compatible,why=gate.check(snapshot(),refresh_profile())
+ if not compatible then return nil,why end
+ return game_services.get(name)
+end
+function F.StartIntegration(name)
+ local definitions={['forge.expanded']={mod='MultiBlade',file='forge_expanded.lua'},['pcl.library']={mod='PreconstructionLibraryProbe',file='preconstruction_library.lua'}}
+ local definition=definitions[name];if not definition then return nil,'Unknown integration '..tostring(name)end
+ assert(F.id==definition.mod,'Bind the owning mod before starting its integration')
+ local compatible,why=F.CheckGameCompatibility(definition.mod);if not compatible then return nil,why end
+ F.started_integrations=F.started_integrations or {}
+ if F.started_integrations[name]then return true end
+ local ok,err=pcall(function()
+  assert(loadfile(root..'integrations/'..definition.file))({framework=F,scripts=compact_path(root..'../../'..definition.mod..'/Scripts/')})
+ end)
+ if not ok then
+  if definition.mod=='PreconstructionLibraryProbe'then set('creative_provider_epoch','')end
+  return nil,'Integration initialization failed: '..tostring(err)
+ end
+ F.started_integrations[name]=true
+ return true
+end
+function F.HookGameEvent(event,pre,post)
+ assert(type(event)=='string','Game event alias required')
+ assert(pre==nil or type(pre)=='function','Pre callback required')
+ assert(post==nil or type(post)=='function','Post callback required')
+ local compatible,why=gate.check(snapshot(),refresh_profile())
+ if not compatible then return nil,why end
+ local path=map.events[event];if type(path)~='string'then return nil,'Game event unavailable: '..event end
+ local function wrap(callback)
+  return function(context,...)
+   if not callback then return end
+   local adapted,args,count=services.event(event,context,...)
+   if not args then F.errors[#F.errors+1]=tostring(count);return end
+   return callback(adapted,table.unpack(args,1,count))
+  end
+ end
+ local ok,a,b=pcall(RegisterHook,path,wrap(pre),wrap(post))
+ if not ok then return nil,tostring(a)end
+ return true,{path=path,pre=a,post=b}
 end
 function F.SetComponentTransform(component,transform)
  if not F.HasCapability('component.transform')or not valid(component)then return nil,'component transform unavailable'end

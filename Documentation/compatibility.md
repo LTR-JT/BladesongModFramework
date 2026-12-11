@@ -1,5 +1,7 @@
 # Compatibility maintenance
 
+Framework 0.1.28 adds `CheckGameCompatibility(mod_id, profiles)`. After `Ready`, call it before loading gameplay runtime code or registering hooks. It checks exact executable selection and optional mod-specific adapter profiles, and records disabled reasons for the main-menu flag. Unknown or contradictory executable/Steam evidence disables the integrated gameplay mods. The engine-only notice remains active and identifies affected mods; it cannot disable unrelated UE4SS code. See [the integration audit](framework-usage-audit-2026-12-11.md) for the present migration limits and the verified build 27260555 adapter evidence.
+
 The shared mapping is compat/shared.lua. Profiles have explicit evidence and separate Main, Bleeding Edge and unknown directories. Empty overrides mean no branch-specific difference has been verified; they are not claims that both branches work.
 
 The worker computes the executable SHA256 and reads the Steam build/branch only when the installation path matches the local app manifest. An observed public BetaKey maps to Main; bleedingedge maps to Bleeding Edge. Other values stay unknown. Engine version, a UFunction name, or loading successfully does not establish branch identity.
@@ -33,3 +35,7 @@ A replacement helper may use a pack entry such as `{"verified":true,"path":"nati
 Main 25431485 retains its existing legacy PCL helper approval. Bleeding Edge 25940006 is identified and selects its own pack, but its PCL import/cache/blade helpers are blocked. The read-only native audit found 0/17 recorded import-hook guards, 1/12 cache guards, and 1/15 blade guards matching their Main addresses. These results establish incompatibility of the fixed addresses, not replacement addresses. PCL must use the framework-dependent migration to receive this gate; an older standalone PCL installation still uses its own guards.
 
 Run `Tools/audit_native_guards.py` for a reproducible read-only PE guard report. This audit never enables native code. A fresh Bleeding Edge dump was captured on 2026-10-29 and compared with the preserved original Main headers. ASwordPartActor now derives from ASwordActorBase; material/polish moved into that base. FSwordPartData.bHasPrimarySlot moved from 0xD9 to 0xDB. Exact per-build reflected layouts are available in GetCompatibilityData("PreconstructionLibraryProbe").reflected_layouts. Missing Blueprint classes in a dump may reflect unloaded assets, so the raw added/removed class counts do not prove game removals.
+
+## Framework-owned integrations (0.1.29)
+
+Mods call `StartIntegration` or `GetGameService` using stable names. Framework-only releases own executable packs, native DLLs, game-facing runtimes and event translation. The bootstrap and domain models remain unchanged during routine game ports. `Tests/framework_only_update.lua` exercises this with unchanged consumer code.

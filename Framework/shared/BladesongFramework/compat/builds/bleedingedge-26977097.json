@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "bleedingedge-26977097",
+  "branch": "bleedingedge",
+  "buildid": "26977097",
+  "sha256": "8f722530c950e464fee2a49ef17de9073ddc4caac06935d07a7ff783e0614c9e",
+  "status": "Bleeding Edge 26977097: exact executable, fresh layouts and tang ABI audited; native fixtures pass. Live startup, PCL anchor setup and two-sword ForgeExpanded reopen verified. Floor/camera interaction checks remain in progress.",
+  "overrides": {},
+  "legacy_pcl_native_verified": false,
+  "native_helpers": {
+    "pcl_held_upload_151725b.dll": {
+      "verified": true,
+      "path": "native/26977097/pcl_held_upload_151725b.dll"
+    },
+    "pcl_blade_library_151761.dll": {
+      "verified": true,
+      "path": "native/26977097/pcl_blade_library_151761.dll"
+    },
+    "pcl_anchor_catalogue_patch_15170.dll": {
+      "verified": true,
+      "path": "native/26977097/pcl_anchor_catalogue_patch_15170.dll"
+    },
+    "pcl_anchor_socket_151741.dll": {
+      "verified": true,
+      "path": "native/26977097/pcl_anchor_socket_151741.dll"
+    },
+    "pcl_anchor_reload_151756.dll": {
+      "verified": true,
+      "path": "native/26977097/pcl_anchor_reload_151756.dll"
+    },
+    "pcl_download_capture_151762.dll": {
+      "path": "native/26977097/pcl_download_capture_151762.dll",
+      "verified": true
+    },
+    "pcl_local_cache_151733.dll": {
+      "verified": true,
+      "path": "native/26977097/pcl_local_cache_151733.dll"
+    },
+    "forge_scene.dll": {
+      "verified": true,
+      "path": "native/26977097/forge_scene.dll",
+      "probe": true
+    }
+  },
+  "mod_data": {
+    "PreconstructionLibraryProbe": {
+      "direct_anchor": false
+    }
+  }
+}
