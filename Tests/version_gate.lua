@@ -25,7 +25,7 @@ assert(notice.Message({ready=true},mods,true),'A mod-specific adapter failure st
 -- Actual unknown-build startup: the PCL runtime and FT network service never load.
 for _,fixture in ipairs({{'PreconstructionLibrary','PreconstructionLibraryProbe'},{'ForgedTogether','ForgedTogether'}})do
  local repo=assert(os.getenv('BMF_TEST_ROOT'))
- local file=fixture[1]=='PreconstructionLibrary'and repo..'/../PreconstructionLibrary/Source/PreconstructionLibraryProbe/Scripts/main.lua'or repo..'/../../ForgedTogether/Source/ForgedTogether/Scripts/main.lua'
+ local file=repo..'/Tests/consumers/'..fixture[2]..'/Scripts/main.lua'
  local env=setmetatable({},{__index=_G});local runtime_loaded=false
  env.loadfile=function(path)
   if path:match('api.lua$')then return function()return {Ready=function(cb)cb()end,BindMod=function()return true end,CheckGameCompatibility=function()return false,'Game version mismatch'end}end end

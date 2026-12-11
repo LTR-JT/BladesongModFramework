@@ -57,11 +57,11 @@ for _,hash in ipairs({'a64202ae9a2f62d4e50e53f4b3f5a9df525dfcd0f1d1230531ed600c4
  client=assert(actual_loadfile(root..'api.lua','t',env))(root)
  client._set('status',J.encode({ready=true,sha256=hash,branch='unknown'}))
  client.RegisterMod({id='MultiBlade',name='ForgeExpanded',version='1.0.0'})
- assert(actual_loadfile(root..'../../../../../MultiBlade/Source/MultiBlade/Scripts/main.lua','t',env))()
+ assert(actual_loadfile(assert(os.getenv('BMF_TEST_ROOT'))..'/Tests/consumers/MultiBlade/Scripts/main.lua','t',env))()
  assert(client.StartIntegration('forge.expanded'))
 end
 assert(#starts==2 and starts[1]~=starts[2],'Unchanged mod bootstrap must load a new framework implementation exactly once per runtime')
 io.open=old_open;package.loadlib=original_loadlib
-local source=assert(old_open(root..'../../../../../MultiBlade/Source/MultiBlade/Scripts/main.lua')):read('*a')
+local source=assert(old_open(assert(os.getenv('BMF_TEST_ROOT'))..'/Tests/consumers/MultiBlade/Scripts/main.lua')):read('*a')
 assert(not source:find('native_profiles',1,true)and not source:find('bleedingedge-',1,true)and not source:find('RegisterHook(',1,true),'ForgeExpanded must not own a build list, DLL selection or direct hook registration')
 print('PASS: unchanged consumer follows framework-only native path, hook path and argument changes; unknown builds fail closed')

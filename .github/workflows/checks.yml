@@ -32,6 +32,11 @@ jobs:
       - run: python Tools/build_native.py --build 25431485
       - run: python Tools/build_native.py --build 26400894
       - run: python Tools/build_native.py --build 26433453
+      - run: python Tools/build_native.py --build 26811434
+      - run: python Tools/build_native.py --build 26892804
+      - run: python Tools/build_native.py --build 26945672
+      - run: python Tools/build_native.py --build 26977097
+      - run: python Tools/build_native.py --build 27260555
       - run: python Tools/run_native_tests.py
       - run: python Tools/package_release.py
       - run: python Tools/check_packages.py
