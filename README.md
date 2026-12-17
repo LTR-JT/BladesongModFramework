@@ -1,5 +1,7 @@
 # Bladesong Mod Framework
 
+Framework 0.1.34 automatically records mod and game-version information for crash diagnosis. See [crash diagnostics](Documentation/crash-diagnostics.md) for report locations, crash-folder attachment behavior and limits.
+
 Manager-independent compatibility runtime and shared game UI for Bladesong. This repository provides runtime 0.1.11 on stable API 1.0.0. It contains no in-game manager, downloader or installer.
 
 The separate [BladesongModManager](https://github.com/LTR-JT/BladesongModManager) supplies optional installation and update management. The separate [BladesongSDK](https://github.com/LTR-JT/BladesongSDK) supplies schemas, templates, documentation and packaging tools. [PreconstructionLibrary](https://github.com/LTR-JT/PreconstructionLibrary) depends only on this runtime.

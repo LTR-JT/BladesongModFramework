@@ -1,4 +1,4 @@
--- Bladesong Mod Framework 0.1.33. All UObject access stays on the game thread.
+-- Bladesong Mod Framework 0.1.34. All UObject access stays on the game thread.
 if BMF_RUNTIME_STARTED then return end
 BMF_RUNTIME_STARTED=true
 BMF_ROOT=debug.getinfo(1,'S').source:gsub('^@',''):match('^(.*[\\/])')..'../../shared/BladesongFramework/'
@@ -14,6 +14,7 @@ BMF.StartJob=BMF_WORKER.StartJob
 BMF_CREATIVE=assert(loadfile(BMF_ROOT..'ui/creative_host.lua'))(BMF,BMF_ROOT)
 local forgeControls
 local versionNotice=assert(loadfile(BMF_ROOT..'ui/version_notice.lua'))(BMF)
+local crashDiagnostics=assert(loadfile(BMF_ROOT..'internal/crash_diagnostics.lua'))(BMF)
 BMF.StartJob('identify',{},function(result)
  if result.identity then
   local status=result.identity;status.ready=true;status.profile=nil
@@ -29,6 +30,10 @@ function BMF_RuntimeTick()
  if BMF._get('epoch')~=BMF_GENERATION then return end
  local ok,err=pcall(function()
   BMF.Poll();BMF_WORKER.Poll();versionNotice.Tick()
+  local diagnostic_ok,diagnostic_error=pcall(crashDiagnostics.Tick)
+  if not diagnostic_ok and not BMF_DIAGNOSTIC_ERROR then
+   BMF_DIAGNOSTIC_ERROR=true;print('[BMF] Crash diagnostics unavailable; other framework services remain active.\n')
+  end
   if forgeControls then forgeControls.Tick()end
   BMF_CREATIVE.Tick()
   local settings=BMF._get('settings')or '{}'
@@ -50,4 +55,4 @@ function BMF_RuntimeTick()
  ExecuteInGameThreadWithDelay(500,BMF_RuntimeTick)
 end
 ExecuteInGameThreadWithDelay(500,BMF_RuntimeTick)
-print('[BMF] Framework 0.1.33 initialized; API 1.0.0; branch identity is unknown until verified.\n')
+print('[BMF] Framework 0.1.34 initialized; API 1.0.0; branch identity is unknown until verified.\n')

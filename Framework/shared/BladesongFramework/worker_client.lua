@@ -2,7 +2,9 @@
 local root,F=...
 local J=F._json
 local C={jobs={},sequence=0}
-local base=root..'../../BladesongModFramework/'
+local normalized=root:gsub('\\','/')
+local mods=normalized:match('^(.*)/shared/BladesongFramework/$')
+local base=mods and mods..'/BladesongModFramework/'or root..'../../BladesongModFramework/'
 
 function C.StartJob(operation,args,callback)
  C.sequence=C.sequence+1
@@ -19,6 +21,15 @@ function C.StartJob(operation,args,callback)
    assert(written,why)
    assert(closed,closeError)
   end
+  if operation=='diagnostics'then
+   local payload=J.encode(args.report)
+   assert(#payload<=900000 and type(args.text)=='string'and #args.text<=524288,'Diagnostics size limit')
+   for suffix,value in pairs({['.diagnostics.json']=payload,['.diagnostics.txt']=args.text})do
+    local file=assert(io.open(path..suffix,'wb'))
+    local written,why=file:write(value);local closed,closeError=file:close()
+    assert(written,why);assert(closed,closeError)
+   end
+  end
   local saveJob=operation=='list-saves' or operation=='prepare-save-backup'
   local wire=operation..'\0'..id..'\0'..(saveJob and args.source or '')
   assert(#wire<=16000,'Local service request is too long')
@@ -28,6 +39,7 @@ function C.StartJob(operation,args,callback)
  end)
  if not ok then
   os.remove(path..'.settings.json')
+  os.remove(path..'.diagnostics.json');os.remove(path..'.diagnostics.txt')
   callback({status='failed',error=tostring(errorMessage)})
   return id
  end
@@ -54,6 +66,7 @@ function C.Poll()
    response=ok and value or {status='failed',error='Invalid local service result'}
    os.remove(job.path..'.result.json')
    os.remove(job.path..'.settings.json')
+   os.remove(job.path..'.diagnostics.json');os.remove(job.path..'.diagnostics.txt')
   elseif os.time()-job.started>180 then
    response={status='failed',error='Framework local service timed out'}
   end

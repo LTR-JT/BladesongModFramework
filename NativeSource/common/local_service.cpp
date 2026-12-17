@@ -1,6 +1,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <bcrypt.h>
+#include <algorithm>
+#include <cstdio>
 #include <filesystem>
 #include <fstream>
 #include <memory>
@@ -10,6 +12,7 @@
 #include <vector>
 
 #pragma comment(lib, "bcrypt.lib")
+#pragma comment(lib, "version.lib")
 namespace fs = std::filesystem;
 
 namespace {
@@ -168,6 +171,8 @@ void write_result(const fs::path& path, const std::string& content) {
     }
 }
 
+#include "crash_diagnostics.hpp"
+
 void run_job(const Job& job) {
     auto result_path = job.root / (job.id + L".result.json");
     std::string result;
@@ -179,6 +184,10 @@ void run_job(const Job& job) {
             result = list_saves(job.argument);
         } else if (job.operation == "prepare-save-backup") {
             result = list_saves(job.argument, job.id);
+        } else if (job.operation == "diagnostics-inventory") {
+            result = diagnostics_inventory(job.root);
+        } else if (job.operation == "diagnostics") {
+            result = save_crash_diagnostics(job);
         } else {
             auto input = job.root / (job.id + L".settings.json");
             auto target = job.root / L"Data/settings.json";
@@ -212,7 +221,8 @@ bool start(const char* wire, unsigned size) {
     if (second == std::string::npos) return false;
     auto operation = request.substr(0, first);
     if (operation != "identify" && operation != "list-saves" &&
-        operation != "prepare-save-backup" && operation != "settings") return false;
+        operation != "prepare-save-backup" && operation != "settings" &&
+        operation != "diagnostics-inventory" && operation != "diagnostics") return false;
     auto id = request.substr(first + 1, second - first - 1);
     if (!std::regex_match(id, std::regex("job_[A-Za-z0-9_-]{1,80}"))) return false;
 
